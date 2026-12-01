@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
   Souvenir Pernikahan — Sitemap XML (2026-2027 SEO / AEO / GEO Optimized — Clean URLs)
-  Last updated: 2026-11-11
+  Last updated: 2026-12-01
 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   
   <url>
     <loc>https://souvenirpernikahan.web.id/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -66,14 +66,14 @@
   
   <url>
     <loc>https://souvenirpernikahan.web.id/blog</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   
   <url>
     <loc>https://souvenirpernikahan.web.id/penulis</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -505,6 +505,30 @@
   <url>
     <loc>https://souvenirpernikahan.web.id/blog/souvenir-pernikahan-unik-custom</loc>
     <lastmod>2026-11-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://souvenirpernikahan.web.id/blog/panduan-souvenir-pernikahan-fungsional-bernilai-guna</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://souvenirpernikahan.web.id/blog/daftar-souvenir-pernikahan-multifungsi-pakai-ulang</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://souvenirpernikahan.web.id/blog/strategi-mengatur-alokasi-biaya-souvenir-pernikahan</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://souvenirpernikahan.web.id/blog/panduan-seleksi-dan-evaluasi-vendor-souvenir-pernikahan</loc>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
