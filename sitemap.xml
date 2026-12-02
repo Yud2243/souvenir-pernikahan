@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
   Souvenir Pernikahan — Sitemap XML (2026-2027 SEO / AEO / GEO Optimized — Clean URLs)
-  Last updated: 2026-12-01
+  Last updated: 2026-12-02
 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   
   <url>
     <loc>https://souvenirpernikahan.web.id/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -66,14 +66,14 @@
   
   <url>
     <loc>https://souvenirpernikahan.web.id/blog</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   
   <url>
     <loc>https://souvenirpernikahan.web.id/penulis</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -529,6 +529,30 @@
   <url>
     <loc>https://souvenirpernikahan.web.id/blog/panduan-seleksi-dan-evaluasi-vendor-souvenir-pernikahan</loc>
     <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://souvenirpernikahan.web.id/blog/souvenir-pernikahan-dan-corporate-terbaik</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://souvenirpernikahan.web.id/blog/klasifikasi-tingkatan-souvenir-pernikahan-untuk-tamu</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://souvenirpernikahan.web.id/blog/corporate-gift-eksklusif-untuk-klien-dan-karyawan</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://souvenirpernikahan.web.id/blog/alur-pengadaan-dan-brief-pemesanan-souvenir-custom</loc>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
