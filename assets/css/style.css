@@ -2866,7 +2866,7 @@ body > header .gs-navbar {
   line-height: 1.7;
 }
 
-.gs-article__body a {
+.gs-article__body a:not(.gs-button):not(.gs-article__tag):not(.gs-article__author-heading-link):not(.gs-article__author-more-link):not(.gs-article__share-btn) {
   color: var(--gs-green-700);
   text-decoration: underline;
   text-decoration-thickness: 1.5px;
@@ -2875,7 +2875,7 @@ body > header .gs-navbar {
   transition: color var(--gs-transition), text-decoration-color var(--gs-transition);
 }
 
-.gs-article__body a:hover {
+.gs-article__body a:not(.gs-button):not(.gs-article__tag):not(.gs-article__author-heading-link):not(.gs-article__author-more-link):not(.gs-article__share-btn):hover {
   color: var(--gs-green-900);
   text-decoration-color: var(--gs-green-900);
 }
@@ -3390,6 +3390,13 @@ body > header .gs-navbar {
   border-radius: var(--gs-radius-pill);
 }
 
+.gs-article__product-rec-action {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: stretch;
+}
+
 @media (max-width: 768px) {
   .gs-article__product-rec {
     grid-template-columns: 1fr;
@@ -3403,8 +3410,29 @@ body > header .gs-navbar {
 
   .gs-article__product-rec-action {
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    align-items: center;
   }
+}
+
+/* Action buttons inside product-rec card — solid non-transparent text & no underline */
+.gs-article__product-rec .gs-button--whatsapp,
+.gs-article__product-rec .gs-button--whatsapp.gs-button--sm {
+  background-color: #963b21;
+  color: #ffffff !important;
+  border: 2px solid #762b16;
+  text-decoration: none !important;
+  opacity: 1;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.gs-article__product-rec .gs-button--whatsapp:hover,
+.gs-article__product-rec .gs-button--whatsapp.gs-button--sm:hover {
+  background-color: #762b16;
+  border-color: #48180c;
+  color: #ffffff !important;
+  text-decoration: none !important;
 }
 
 /* Lihat Paket button inside product-rec card — strong contrast override */
@@ -3413,6 +3441,8 @@ body > header .gs-navbar {
   background: linear-gradient(135deg, #762b16 0%, #a64528 100%);
   color: #ffffff !important;
   border: 2px solid #762b16;
+  text-decoration: none !important;
+  opacity: 1;
   font-weight: 800;
   padding: 0.65rem 1.4rem;
   font-size: 0.92rem;
@@ -3426,6 +3456,7 @@ body > header .gs-navbar {
   background: linear-gradient(135deg, #48180c 0%, #762b16 100%);
   border-color: #48180c;
   color: #ffffff !important;
+  text-decoration: none !important;
   box-shadow: 0 8px 24px rgba(15, 51, 24, 0.38);
   transform: translateY(-2px);
 }
@@ -6158,7 +6189,9 @@ html:not(.js) [data-gs-animate] {
 .gs-article__cta .gs-button--whatsapp {
   background: #963b21;
   border-color: #963b21;
-  color: #fff;
+  color: #ffffff !important;
+  text-decoration: none !important;
+  opacity: 1;
   text-shadow: none;
 }
 .gs-card__actions .gs-button--whatsapp:hover,
@@ -6166,7 +6199,8 @@ html:not(.js) [data-gs-animate] {
 .gs-article__cta .gs-button--whatsapp:hover {
   background: #762b16;
   border-color: #762b16;
-  color: #fff;
+  color: #ffffff !important;
+  text-decoration: none !important;
 }
 .gs-card__actions a:focus-visible,
 .gs-cta-section a:focus-visible {
