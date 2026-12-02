@@ -7,8 +7,8 @@ trigger: always_on
 Selalu ikuti seluruh aturan berikut setiap kali membuat atau memperbarui artikel blog dari file Markdown maupun brief baru di workspace ini:
 
 ## 1. Desain, Template & Aksesibilitas Tombol
-- Samakan desain HTML, header/navbar, footer (`SEKATA` / `Saka Souvenir`), author box (`Yudi Abraham`), WhatsApp float, dan tombol Back-to-Top dengan artikel terbaru di folder `blog/` (`assets/css/style.min.css`, `assets/js/main.min.js`).
-- Pastikan seluruh tombol CTA/WhatsApp (`.gs-button`, `.gs-button--whatsapp`, `.gs-button--primary`) di dalam `.gs-article__body`, `.gs-article__cta`, dan `.gs-article__product-rec` memiliki teks solid kontras tinggi (`#ffffff`, tidak transparan, dan tanpa garis bawah link body).
+- Samakan desain HTML, header/navbar, footer (`SEKATA` / `Saka Souvenir`), author box (`Yudi Abraham`), WhatsApp float, dan tombol Back-to-Top dengan artikel terbaru di folder `blog/` (`assets/css/style.min.css?v=18`, `assets/js/main.min.js`).
+- Pastikan seluruh tombol CTA/WhatsApp (`.gs-button`, `.gs-button--whatsapp`, `.gs-button--primary`) di dalam `.gs-article__body`, `.gs-article__cta`, dan `.gs-article__product-rec` memiliki teks solid kontras tinggi (`#ffffff`, tidak transparan, dan tanpa garis bawah link body), **tanpa mengubah posisi atau tata letak bawaan tombol** (`.gs-article__product-rec-action`).
 
 ## 2. Struktur & Elemen Wajib pada Setiap Artikel
 Setiap halaman artikel wajib memiliki seluruh elemen berikut:
