@@ -28,7 +28,8 @@ Setiap halaman artikel wajib memiliki seluruh elemen berikut:
 ## 3. Aturan Gambar Header & Gambar Isi
 - **Foto Header / Cover (`1200x630` `.webp` dan thumbnail `400x250` `-400.webp`):**
   - Gunakan **foto generate AI baru** untuk masing-masing artikel (dari Pilar hingga Cluster terakhir).
-  - **Dilarang keras menggunakan foto header yang sama** antara satu artikel dengan artikel lainnya di seluruh folder `blog/*.html`. *(Jika generator gambar terkena batas kuota sementara `HTTP 429`, gunakan foto non-cover yang belum pernah dipakai sebagai header di artikel mana pun dan laporkan dengan jujur).*
+  - **Relevansi Visual Wajib:** Prompt gambar AI untuk foto header wajib disusun agar subjek, latar, dan objek di foto **relevan langsung dengan judul artikel (`<h1>`), kata kunci utama halaman, dan `alt` teksnya**, lalu periksa hasil gambar secara visual agar cocok dengan `alt` teks sebelum dikonversi ke `.webp`.
+  - **Dilarang keras menggunakan foto header yang sama** antara satu artikel dengan artikel lainnya di seluruh folder `blog/*.html`. *(Jika generator gambar terkena batas kuota sementara `HTTP 429`, gunakan sementara foto non-cover yang belum pernah dipakai sebagai header di artikel mana pun dan laporkan estimasi waktu resetnya dengan jujur untuk di-generate ulang setelah kuota pulih).*
 - **Foto Isi Artikel (`.gs-article__figure`):** Boleh memakai foto bebas yang relevan dari aset lokal (`assets/images/artikel/`).
 
 ## 4. Aturan SEO, AEO, GEO, Schema JSON-LD & Open Graph 2026
