@@ -15,7 +15,7 @@ Setiap halaman artikel wajib memiliki seluruh elemen berikut:
 - **Breadcrumbs** (`.gs-breadcrumb`: `Beranda > Blog > Judul Artikel`).
 - **Meta Description** unik (minimal ~120–160 karakter).
 - **Daftar Isi (TOC) kolapsibel** (`.gs-article__toc`) di mana setiap tautan `href="#..."` cocok dengan `id` bagian/`<section>` yang bersesuaian.
-- **Kotak Ringkasan Inti AEO** (`.gs-article__key-takeaway`).
+- **Kotak Ringkasan AEO** (`.gs-article__key-takeaway`): gunakan judul singkat **`Ringkasan`** pada `.gs-article__key-takeaway-head` (jangan gunakan judul panjang seperti *"Ringkasan Inti dan Jawaban Cepat"*).
 - **Alt teks deskriptif** pada seluruh elemen `<img>`.
 - **Tabel** perbandingan/ringkasan (`.gs-article__table` dalam `.gs-article__table-wrapper`), meskipun file sumber `.md` tidak menuliskan tabel secara eksplisit.
 - **Daftar poin** (`<ul>` / `<ol>`): **DILARANG menggunakan garis `--`, `&mdash;`, atau `—`** sebagai pemisah label di dalam poin list (`<li>`). Gunakan format bersih seperti `<li><strong>Label.</strong> Kalimat lanjutan...</li>`.
