@@ -3390,13 +3390,6 @@ body > header .gs-navbar {
   border-radius: var(--gs-radius-pill);
 }
 
-.gs-article__product-rec-action {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  align-items: stretch;
-}
-
 @media (max-width: 768px) {
   .gs-article__product-rec {
     grid-template-columns: 1fr;
@@ -3410,8 +3403,7 @@ body > header .gs-navbar {
 
   .gs-article__product-rec-action {
     display: flex;
-    flex-direction: column;
-    align-items: center;
+    justify-content: center;
   }
 }
 
