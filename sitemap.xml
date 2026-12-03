@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
   Souvenir Pernikahan — Sitemap XML (2026-2027 SEO / AEO / GEO Optimized — Clean URLs)
-  Last updated: 2026-12-02
+  Last updated: 2026-12-03
 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   
   <url>
     <loc>https://souvenirpernikahan.web.id/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -66,14 +66,14 @@
   
   <url>
     <loc>https://souvenirpernikahan.web.id/blog</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   
   <url>
     <loc>https://souvenirpernikahan.web.id/penulis</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -577,6 +577,30 @@
   <url>
     <loc>https://souvenirpernikahan.web.id/blog/grosir-souvenir-pernikahan-malang</loc>
     <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://souvenirpernikahan.web.id/blog/souvenir-pernikahan-terdekat</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://souvenirpernikahan.web.id/blog/cara-mencari-toko-souvenir-pernikahan-terdekat</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://souvenirpernikahan.web.id/blog/pasar-grosir-souvenir-pernikahan</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://souvenirpernikahan.web.id/blog/toko-souvenir-pernikahan-jabodetabek-dan-surabaya</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
