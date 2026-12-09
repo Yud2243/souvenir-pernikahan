@@ -38,10 +38,9 @@ Setiap halaman artikel wajib memiliki seluruh elemen berikut:
   - `WebSite` (`SearchAction`), `WebPage` (`SpeakableSpecification`), `BlogPosting`, `BreadcrumbList`, `ItemList`, `FAQPage`, serta `HowTo` bila artikel memuat langkah-langkah.
 - Sertakan Open Graph 2026 (`og:title`, `og:description`, `og:image`, `article:published_time`, `article:modified_time`), Twitter Cards, serta meta tag GEO (`geo.region`, `geo.placename`, `geo.position`, `ICBM`).
 
-## 5. Aturan Judul, Tanda Titik Dua (`:`), Tanggal & Bahasa
+## 5. Aturan Judul, Tanda Titik Dua (`:`) & Tanggal
 - **DILARANG ada tanda titik dua (`:`)** pada `<title>`, `<h1>`, `og:title`, `twitter:title`, `headline` JSON-LD, item `BreadcrumbList`, maupun judul kartu artikel.
 - **Tanggal Pembuatan & Pembaruan:** Selalu gunakan tanggal hari ketika artikel dibuat (`YYYY-MM-DD` / format Indonesia `D Bulan YYYY` dan `D Bln YYYY`).
-- **Kata Terlarang:** Hindari kata `murah`, `ekonomis`, dan `low budget`; ganti dengan padanan yang lebih elegan (`terjangkau`, `ramah anggaran`, `berbiaya rendah`) dengan kapitalisasi yang tetap rapi.
 
 ## 6. Anti-Bentrok / Anti-Kanibalisasi SEO & Strategi Keyword
 - Sebelum membuat artikel baru, wajib audit seluruh artikel yang sudah ada di `blog/*.html` untuk mencegah bentrok SEO.
@@ -51,4 +50,4 @@ Setiap halaman artikel wajib memiliki seluruh elemen berikut:
 
 ## 7. Integrasi Hub & Verifikasi Sebelum Push ke GitHub
 - Daftarkan artikel baru ke `blog.html` (kartu + JSON-LD `blogPost` + angka total artikel), `penulis.html` (kartu + statistik jumlah artikel), `sitemap.xml` (URL baru + update `lastmod` `/`, `/blog`, `/penulis` ke tanggal hari ini), dan `llms.txt`.
-- Sebelum `git push`, selalu jalankan verifikasi akhir otomatis: cek validitas JSON-LD & XML sitemap, pastikan seluruh `<img src>` eksis dan unik untuk cover, tautan TOC `#id` valid, nol titik dua pada title/judul, nol `--`/`&mdash;` pada daftar poin, nol kata terlarang, serta hapus file skrip sementara di `scratch/` (jangan hapus `scratch/server.js`).
+- Sebelum `git push`, selalu jalankan verifikasi akhir otomatis: cek validitas JSON-LD & XML sitemap, pastikan seluruh `<img src>` eksis dan unik untuk cover, tautan TOC `#id` valid, nol titik dua pada title/judul, nol `--`/`&mdash;` pada daftar poin, serta hapus file skrip sementara di `scratch/` (jangan hapus `scratch/server.js`).
