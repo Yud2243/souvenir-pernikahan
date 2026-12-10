@@ -1,4 +1,8 @@
 {
-  "version": 1,
-  "products": {}
+    "version": 1,
+    "products": {
+        "hampers-vip-gift-set-box": {
+            "name": "Hampers VIP Gift Set Box coba"
+        }
+    }
 }
