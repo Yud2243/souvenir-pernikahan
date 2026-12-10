@@ -1,5 +1,11 @@
 {
-  "version": 1,
-  "products": {},
-  "articles": {}
+    "version": 1,
+    "products": {
+        "saka-uji-produk-yz1ndvlv": {
+            "name": "Produk uji SAKA",
+            "description": "",
+            "public_price": 59000
+        }
+    },
+    "articles": {}
 }
