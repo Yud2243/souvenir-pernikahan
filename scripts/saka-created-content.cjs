@@ -1,0 +1,49 @@
+'use strict';
+
+const { escapeHtml, priceText } = require('./saka-product-editor.cjs');
+
+const MAX_TEXT = 200000;
+function validateText(value, field, required = false) {
+  if (value === undefined && !required) return;
+  if (typeof value !== 'string' || value.length > MAX_TEXT || (required && !value.trim())) throw new Error(`Field ${field} tidak valid.`);
+}
+
+function validateItem(slug, item, type) {
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || !item || typeof item !== 'object' || Array.isArray(item)) throw new Error('Konten baru tidak valid.');
+  const allowed = type === 'product' ? ['name', 'description', 'public_price', 'public_price_max', 'image'] : ['title', 'excerpt', 'content', 'image', 'meta_title', 'meta_description'];
+  for (const field of Object.keys(item)) if (!allowed.includes(field)) throw new Error(`Field ${field} tidak didukung.`);
+  validateText(item[type === 'product' ? 'name' : 'title'], 'judul', true);
+  for (const field of type === 'product' ? ['description'] : ['excerpt', 'content', 'meta_title', 'meta_description']) validateText(item[field], field, field === 'content');
+  if (item.image !== undefined && (typeof item.image !== 'string' || !/^\/assets\/images\/saka\/[a-f0-9]{64}-[a-z0-9]{12}\.(?:jpg|jpeg|png|webp)$/.test(item.image))) throw new Error('Alamat foto tidak valid.');
+  for (const field of ['public_price', 'public_price_max']) if (field in item && (typeof item[field] !== 'number' || !Number.isFinite(item[field]) || item[field] < 0 || item[field] > 9999999999999.99)) throw new Error('Harga tidak valid.');
+  if ('public_price_max' in item && (!('public_price' in item) || item.public_price_max < item.public_price)) throw new Error('Rentang harga tidak valid.');
+}
+
+function productPrice(item) { return item.public_price === undefined ? 'Hubungi kami untuk informasi harga.' : priceText(item); }
+function image(item, alt) { return item.image ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(alt)}" loading="lazy" width="600" height="450">` : ''; }
+function layout(title, description, body, metaTitle) {
+  return `<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(metaTitle || title)} | Souvenir Pernikahan</title><meta name="description" content="${escapeHtml(description || title)}"><link rel="stylesheet" href="/assets/css/style.min.css?v=18"><style>.saka-generated{max-width:850px;margin:3rem auto;padding:0 1.25rem}.saka-generated img{max-width:100%;height:auto}.saka-generated-content{white-space:pre-wrap;line-height:1.8}.saka-generated a{color:inherit}</style></head><body><main class="saka-generated"><nav><a href="/">Beranda</a> / <a href="/paket">Katalog</a> / <a href="/blog">Artikel</a></nav>${body}</main></body></html>`;
+}
+function productPage(slug, item) {
+  const title = escapeHtml(item.name);
+  const body = `<article><h1>${title}</h1>${image(item, item.name)}<p><strong>${escapeHtml(productPrice(item))}</strong></p><div class="saka-generated-content">${escapeHtml(item.description || '')}</div><p><a href="https://wa.me/6282131087971?text=${encodeURIComponent('Halo, saya tertarik dengan '+item.name+'.')}" target="_blank" rel="noopener noreferrer">Tanya via WhatsApp</a></p></article>`;
+  return layout(item.name, item.description, body);
+}
+function articlePage(slug, item) {
+  return layout(item.title, item.meta_description || item.excerpt, `<article><h1>${escapeHtml(item.title)}</h1>${image(item, item.title)}<div class="saka-generated-content">${escapeHtml(item.content)}</div></article>`, item.meta_title);
+}
+function productSection(products) {
+  if (!products.length) return '';
+  return `<section class="gs-section" aria-labelledby="saka-created-products-title"><div class="gs-container"><h2 id="saka-created-products-title">Produk Terbaru</h2><div class="gs-grid-3">${products.map(([slug, item]) => `<article class="gs-card gs-card--product"><a href="/produk/${slug}">${image(item, item.name)}</a><div class="gs-card__body"><h3 class="gs-card__title"><a href="/produk/${slug}">${escapeHtml(item.name)}</a></h3><p class="gs-card__desc">${escapeHtml(item.description || '')}</p><p class="gs-card__price-note">${escapeHtml(productPrice(item))}</p><a href="/produk/${slug}">Lihat produk</a></div></article>`).join('')}</div></div></section>`;
+}
+function articleSection(articles) {
+  if (!articles.length) return '';
+  return `<section class="gs-section" aria-labelledby="saka-created-articles-title"><div class="gs-container"><h2 id="saka-created-articles-title">Artikel Terbaru</h2><div class="gs-grid-3">${articles.map(([slug, item]) => `<article class="gs-blog-card"><a href="/blog/${slug}">${image(item, item.title)}</a><div class="gs-blog-card__body"><h3 class="gs-blog-card__title"><a href="/blog/${slug}">${escapeHtml(item.title)}</a></h3><p class="gs-blog-card__excerpt">${escapeHtml(item.excerpt || '')}</p><a href="/blog/${slug}">Baca artikel</a></div></article>`).join('')}</div></div></section>`;
+}
+function injectBeforeClosing(html, marker, content, file) {
+  if (!content) return html;
+  if (!html.includes(marker)) throw new Error(`Penanda ${marker} tidak ditemukan: ${file}`);
+  return html.replace(marker, content + '\n' + marker);
+}
+
+module.exports = { validateItem, productPage, articlePage, productSection, articleSection, injectBeforeClosing };
