@@ -1,1 +1,12 @@
-{"version":1,"products":{"eco-tote-bag-kanvas-cutlery-set":{"name":"Produk Percobaan SAKA","description":"Ini hanya data percobaan pada pratinjau.","public_price":99000,"public_price_max":120000,"image":"/assets/images/saka/2cc779cc549a7c785fa60071ea5bdf255b25bc3901e56996d52025151c698c82-n4p6vtdlvdmq.webp"}}}
+{
+    "version": 1,
+    "products": {
+        "eco-tote-bag-kanvas-cutlery-set": {
+            "name": "Produk Percobaan SAKA E2E",
+            "description": "Deskripsi percobaan pengujian SAKA.",
+            "public_price": 99000,
+            "image": "/assets/images/saka/2cc779cc549a7c785fa60071ea5bdf255b25bc3901e56996d52025151c698c82-dghrb0wycoky.webp",
+            "public_price_max": 120000
+        }
+    }
+}
