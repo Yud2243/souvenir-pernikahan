@@ -1,5 +1,6 @@
 'use strict';
 
+const { renderArticleLinks } = require('./saka-article-links.cjs');
 const { escapeHtml, priceText } = require('./saka-product-editor.cjs');
 
 const MAX_TEXT = 200000;
@@ -10,7 +11,7 @@ function validateText(value, field, required = false) {
 
 function validateItem(slug, item, type) {
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || !item || typeof item !== 'object' || Array.isArray(item)) throw new Error('Konten baru tidak valid.');
-  const allowed = type === 'product' ? ['name', 'description', 'public_price', 'public_price_max', 'image'] : ['title', 'excerpt', 'content', 'image', 'meta_title', 'meta_description'];
+  const allowed = type === 'product' ? ['name', 'description', 'public_price', 'public_price_max', 'image'] : ['title', 'excerpt', 'content', 'image', 'meta_title', 'meta_description', 'internal_links'];
   for (const field of Object.keys(item)) if (!allowed.includes(field)) throw new Error(`Field ${field} tidak didukung.`);
   validateText(item[type === 'product' ? 'name' : 'title'], 'judul', true);
   for (const field of type === 'product' ? ['description'] : ['excerpt', 'content', 'meta_title', 'meta_description']) validateText(item[field], field, field === 'content');
@@ -30,7 +31,8 @@ function productPage(slug, item) {
   return layout(item.name, item.description, body);
 }
 function articlePage(slug, item) {
-  return layout(item.title, item.meta_description || item.excerpt, `<article><h1>${escapeHtml(item.title)}</h1>${image(item, item.title)}<div class="saka-generated-content">${escapeHtml(item.content)}</div></article>`, item.meta_title);
+  const { body, related } = renderArticleLinks(item.content, item.internal_links, 'souvenirpernikahan.web.id', escapeHtml);
+  return layout(item.title, item.meta_description || item.excerpt, `<article><h1>${escapeHtml(item.title)}</h1>${image(item, item.title)}<div class="saka-generated-content">${body}</div>${related}</article>`, item.meta_title);
 }
 function productSection(products) {
   if (!products.length) return '';

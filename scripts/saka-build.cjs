@@ -33,6 +33,7 @@ if (articleEdits.version !== 1 || !articleEdits.articles || typeof articleEdits.
 for (const [slug, edit] of Object.entries(articleEdits.articles)) {
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || !edit || typeof edit !== 'object' || Array.isArray(edit)) throw new Error('Edit artikel tidak valid.');
   for (const [key, value] of Object.entries(edit)) {
+    if (key === 'internal_links' && Array.isArray(value)) continue;
     if (!['title', 'excerpt', 'content', 'meta_title', 'meta_description', 'image'].includes(key) || typeof value !== 'string' || value.length > 200000) throw new Error(`Field artikel ${key} tidak valid.`);
     if (key === 'image' && (!/^\/assets\/images\/saka\/[a-f0-9]{64}-[a-z0-9]{12}\.(?:jpg|jpeg|png|webp)$/.test(value) || !fs.existsSync(path.join(root, value.slice(1))))) throw new Error('Foto artikel tidak valid.');
   }
