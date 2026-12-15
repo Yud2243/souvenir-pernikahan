@@ -6,14 +6,17 @@ trigger: always_on
 
 Selalu ikuti seluruh aturan berikut setiap kali membuat atau memperbarui artikel blog dari file Markdown maupun brief baru di workspace ini:
 
-## Artikel dari File Markdown
-- **Gunakan naskah Markdown apa adanya.** Pertahankan judul, heading, paragraf, daftar, tabel, angka, pertanyaan dan jawaban, serta urutan isi. Ubah Markdown menjadi komponen HTML template dengan kata-kata dari sumber. Revisi teks hanya atas instruksi pengguna.
-- Untuk naskah Markdown yang sudah ditulis, utamakan kesetiaan terhadap sumber saat menerapkan panduan panjang, gaya, tanda baca, judul, dan struktur tulisan. Gunakan ringkasan, tabel, serta FAQ dari naskah jika tersedia. Tambahkan teks atau data baru hanya atas instruksi pengguna. Ambil metadata dan label navigasi dari informasi pada sumber.
+## Lokasi Halaman dan Keutuhan Naskah
+- Simpan halaman artikel sebagai `blog/<slug>.html`. Gunakan URL publik `/blog/<slug>` dan ikuti struktur path serta routing artikel yang sudah ada.
+- Gunakan seluruh isi file artikel yang dilampirkan. Pertahankan substansi, judul, heading, daftar, tabel, angka, pertanyaan, jawaban, dan urutan isi. Terapkan hanya penyesuaian teknis yang diatur dalam panduan ini atau diminta pengguna, termasuk pemecahan paragraf, tanda baca, penyebutan sumber, dan label komponen.
+- Untuk naskah yang sudah ditulis, utamakan kesetiaan terhadap sumber saat menerapkan panduan panjang, gaya, judul, dan struktur tulisan. Gunakan ringkasan, tabel, serta FAQ dari naskah jika tersedia. Tambahkan substansi atau data baru hanya atas instruksi pengguna. Ambil metadata dan label navigasi dari informasi pada sumber.
 
 ## 1. Desain, Template & Aksesibilitas Tombol
 - Samakan desain HTML, header/navbar, footer (`SEKATA` / `Saka Souvenir`), author box (`Yudi Abraham`), WhatsApp float, dan tombol Back-to-Top dengan artikel terbaru di folder `blog/` (`assets/css/style.min.css?v=18`, `assets/js/main.min.js`).
+- Gunakan `font-family` yang sama persis dengan template artikel. Tetapkan ukuran yang sama di mobile dan desktop, yaitu `12pt` untuk teks isi dan paragraf, `18pt` untuk `H1`, `16pt` untuk `H2`, serta `14pt` untuk `H3`.
+- Terapkan jarak baris single dengan `line-height: 1` atau nilai single yang setara di stylesheet proyek. Gunakan `margin-bottom: 6pt` setelah setiap paragraf. Terapkan kedua nilai secara konsisten di mobile dan desktop.
 - Pastikan seluruh tombol CTA/WhatsApp (`.gs-button`, `.gs-button--whatsapp`, `.gs-button--primary`) di dalam `.gs-article__body`, `.gs-article__cta`, dan `.gs-article__product-rec` memiliki teks solid kontras tinggi (`#ffffff`, tidak transparan, dan tanpa garis bawah link body), **tanpa mengubah posisi atau tata letak bawaan tombol** (`.gs-article__product-rec-action`).
-- Tampilkan ajakan dengan label tindakan, misalnya **Konsultasi via WhatsApp**. Perlakukan label teknis `CTA` sebagai penanda komponen saat mengonversi naskah.
+- Sertakan bagian CTA yang jelas, menonjol, rapi, dan relevan dengan artikel. Gunakan komponen CTA template dan label tindakan seperti **Konsultasi via WhatsApp**. Perlakukan label teknis `CTA` sebagai penanda komponen saat mengonversi naskah.
 
 ## 2. Struktur & Elemen Wajib pada Setiap Artikel
 Setiap halaman artikel wajib memiliki seluruh elemen berikut:
@@ -28,18 +31,21 @@ Setiap halaman artikel wajib memiliki seluruh elemen berikut:
 - Untuk label dalam `<li>`, gunakan format seperti `<li><strong>Label.</strong> Kalimat lanjutan...</li>`. Hindari `--`, `&mdash;`, dan em dash sebagai pemisah label.
 - **Internal Link**:
   - Letakkan tautan kontekstual di paragraf yang membahas halaman tujuannya. Gunakan kartu Artikel Terkait sesuai template.
-  - Tambahkan **Baca juga** pada setiap artikel baru. Pilih artikel blog yang sudah terbit dan berkaitan langsung dengan pembahasan terdekat. Letakkan rekomendasi dalam blok `.gs-article__baca-juga` di luar paragraf isi. Gunakan format `Baca juga "teks tautan"` dengan tanda petik ganda di luar elemen `<a>`.
-  - Gunakan jarak luar vertikal `2rem` dan jarak dalam `1.05rem 1.5rem` dari stylesheet bersama pada desktop dan mobile. Biarkan teks membungkus sesuai lebar layar. Ikuti markup pada `blog/sendok-garpu-souvenir-pernikahan.html` sebagai contoh.
+  - Tambahkan **Baca juga** langsung setelah pembahasan `H2` pertama, kedua, atau keduanya. Pilih artikel blog yang sudah terbit dan berkaitan langsung dengan bagian tersebut. Tempatkan rekomendasi sebelum penutup artikel.
+  - Pisahkan **Baca juga** dari paragraf dengan kotak sorotan `.gs-article__baca-juga` atau `<blockquote>` yang memakai gaya kotak tersebut. Gunakan format `Baca juga "teks tautan"` dengan tanda petik ganda di luar elemen `<a>`.
+  - Gunakan jarak luar vertikal `2rem` dan jarak dalam `1.05rem 1.5rem` dari stylesheet bersama pada desktop dan mobile. Biarkan teks membungkus sesuai lebar layar.
   - Tautan ke halaman katalog (`/paket`, `/paket/souvenir-modern`, `/paket/souvenir-tradisional`).
   - **Minimal 2 internal link kontekstual di dalam isi artikel yang mengarah langsung ke beranda `/`** (misalnya dengan anchor `souvenir pernikahan`, `vendor souvenir pernikahan`, atau `SEKATA Souvenir Pernikahan`) untuk mengangkat beranda di pencarian Google.
   - Bungkus teks setiap tautan internal di dalam elemen `<article>` dengan `<strong>` di dalam `<a>`, termasuk tautan di daftar isi, tag topik, dan kartu Artikel Terkait. Pakai frasa yang konkret tentang manfaat atau isi halaman tujuan. Untuk artikel terkait, variasikan anchor dengan frasa kontekstual yang berbeda dari judul artikel.
-  - Buka tautan ke halaman internal lain dari area artikel di tab baru dengan `target="_blank" rel="noopener"`. Gunakan tab yang sama untuk tautan dalam halaman seperti daftar isi.
+  - Buka semua tautan internal di area artikel, termasuk tautan daftar isi, di tab baru dengan `target="_blank" rel="noopener noreferrer"`. Pastikan setiap fragmen `#id` tetap mengarah ke bagian yang sesuai.
 - **Topik Terkait dan Bagikan.** Gunakan `.gs-article__tags-share` untuk menampilkan tag topik di sebelah tombol bagikan ke WhatsApp dan salin tautan. Untuk masing-masing tag, gunakan URL `/blog?q=...` dengan kata kunci yang memunculkan hasil relevan.
 - **Bagian FAQ** (`.gs-article__faq-wrap` akordeon) yang selaras 1-banding-1 dengan `FAQPage` di Schema JSON-LD. Minimal 5 pertanyaan untuk Pilar dan 3 pertanyaan untuk Cluster. Pada file sumber `.md`, pertanyaan ditulis sebagai H2 biasa tanpa tulisan "FAQ" pada heading, lalu dikumpulkan menjadi akordeon saat dikonversi ke HTML.
 - **Kesimpulan**: gunakan judul `Kesimpulan` (jangan gunakan `Kesimpulan Praktis`).
 
 ## 3. Aturan Gambar Header & Gambar Isi
-- Usahakan ada **dua gambar yang terlihat di halaman artikel**, yaitu satu foto sampul dan satu gambar pendukung di bagian isi yang relevan. Thumbnail sampul untuk kartu blog berada di luar hitungan ini. Isi alt teks kedua gambar berdasarkan apa yang terlihat.
+- Wajib tampilkan **satu gambar utama dan minimal satu gambar pendukung yang relevan** di dalam artikel. Thumbnail sampul untuk kartu blog berada di luar hitungan ini.
+- Beri caption atau label rata tengah dengan `text-align: center` pada setiap gambar artikel. Cantumkan nama situs dan kata kunci artikel, misalnya `SEKATA Souvenir Pernikahan | Hampers VIP Custom`. Pakai komponen caption sampul dan `<figcaption>` pada gambar pendukung.
+- Isi atribut `alt` setiap `<img>` di area artikel dengan deskripsi yang sesuai dengan visual dan memuat kata kunci yang relevan secara natural.
 - **Foto Header / Cover (`1200x630` `.webp` dan thumbnail `400x250` `-400.webp`):**
   - Gunakan **foto generate AI baru** untuk masing-masing artikel (dari Pilar hingga Cluster terakhir).
   - **Relevansi Visual Wajib:** Prompt gambar AI untuk foto header wajib disusun agar subjek, latar, dan objek di foto **relevan langsung dengan judul artikel (`<h1>`), kata kunci utama halaman, dan `alt` teksnya**, lalu periksa hasil gambar secara visual agar cocok dengan `alt` teks sebelum dikonversi ke `.webp`.
@@ -54,6 +60,7 @@ Setiap halaman artikel wajib memiliki seluruh elemen berikut:
 
 ## 5. Aturan Judul, Tanda Baca & Tanggal
 - **DILARANG ada tanda titik dua (`:`), koma (`,`), maupun tanda hubung (`-`)** pada teks judul yang tampil, yaitu `<title>`, `<h1>`, `og:title`, `twitter:title`, `headline` JSON-LD, item `BreadcrumbList`, dan judul kartu artikel. Aturan ini tidak berlaku untuk `slug` dan URL, yang tetap memakai tanda hubung.
+- Isi artikel harus bebas em dash (`—`), termasuk bentuk HTML `&mdash;`. Saat mengonversi naskah, ganti dengan koma, titik, atau tanda baca lain yang sesuai sambil menjaga makna kalimat.
 - Judul Pilar tidak boleh selalu berpola "kata kunci + Panduan/Cara". Variasikan pola judul agar tidak seragam dengan artikel lain.
 - **Tanggal Pembuatan & Pembaruan.** Gunakan tanggal pembuatan untuk publikasi pertama dan catat tanggal perubahan saat artikel direvisi. Sinkronkan tanggal yang tampil dan metadata.
 
@@ -67,7 +74,7 @@ Setiap halaman artikel wajib memiliki seluruh elemen berikut:
 ## 7. Integrasi Hub & Verifikasi Sebelum Push ke GitHub
 - Daftarkan artikel baru ke `blog.html` (kartu + JSON-LD `blogPost` + angka total artikel), `penulis.html` (kartu + statistik jumlah artikel), `sitemap.xml` (URL baru + update `lastmod` `/`, `/blog`, `/penulis` ke tanggal hari ini), dan `llms.txt`.
 - Sebelum `git push`, selalu jalankan verifikasi akhir otomatis: cek validitas JSON-LD & XML sitemap, pastikan seluruh `<img src>` eksis dan unik untuk cover, tautan TOC `#id` valid, nol titik dua pada title/judul, nol `--`/`&mdash;` pada daftar poin, serta hapus file skrip sementara di `scratch/` (jangan hapus `scratch/server.js`).
-- Periksa tampilan di HP dan desktop serta fungsi daftar isi, FAQ, tautan tab baru, WhatsApp, dan salin tautan.
+- Periksa tampilan di HP dan desktop, termasuk ukuran font, jarak baris dan paragraf, posisi kotak Baca juga, caption rata tengah, dan alt gambar. Uji daftar isi, FAQ, tautan tab baru, WhatsApp, dan salin tautan.
 - Setelah halaman artikel selesai dan semua verifikasi lokal lulus, langsung commit dan push perubahan artikel beserta aset dan indeksnya. Setelah deployment berhasil, cek halaman publik dan kartu artikel di Blog serta Penulis.
 
 ## 8. Aturan Isi, Panjang & Gaya Penulisan
@@ -76,6 +83,8 @@ Setiap halaman artikel wajib memiliki seluruh elemen berikut:
 - **Heading berbentuk pertanyaan:** minimal 40 persen `H2`/`H3` ditulis sebagai pertanyaan natural yang realistis diketik atau diucapkan pengguna.
 - **Kepadatan data:** Pilar memuat minimal 2 data spesifik dan Cluster minimal 1 data spesifik, masing-masing dengan sumber dan periode. Letakkan data terpenting di 30 persen pertama artikel.
 - **Dilarang mengarang data.** Bila ada dokumen referensi, angka, harga, dan klaim spesifik hanya boleh berasal dari referensi tersebut. Gunakan formulasi aman seperti "umumnya" atau "dapat bervariasi" bila data tidak tersedia, dan hindari klaim berlebihan seperti "terbaik mutlak" atau "dijamin".
-- **Gaya penulisan:** paragraf pendek, bahasa eksplisit, dan mengalir enak dibaca. Variasikan istilah dan jangan mengulang kata atau frasa yang sama secara berlebihan (misalnya kata "tamu"), serta hindari keyword stuffing dan paragraf pengisi.
+- **Gaya penulisan.** Susun **satu kalimat per paragraf**, dengan maksimum **dua kalimat** jika masih membahas gagasan yang sama. Saat memecah paragraf dari naskah, pertahankan kalimat dan urutannya. Gunakan bahasa eksplisit, variasikan istilah, dan hindari pengulangan berlebihan, keyword stuffing, serta paragraf pengisi.
 - **Karakter:** tanpa emoji, ikon, simbol dekoratif, en dash, maupun em dash pada isi artikel. Pada file Markdown sumber, gunakan karakter ASCII saja.
-- **Tautan eksternal:** minimal 1 tautan ke sumber otoritatif yang relevan pada Pilar, bukan sekadar formalitas.
+- **Penyebutan sumber kutipan.** Tulis sumber, media, atau instansi yang dikutip dengan frasa netral seperti `berdasarkan sumber di Indonesia` atau `menurut laporan industri terkait` pada teks artikel. Pertahankan URL rujukan dan periode data agar kutipan tetap bisa diverifikasi.
+- Gunakan catatan `Sumber` atau daftar referensi terpisah di naskah sebagai bahan verifikasi saat menyiapkan artikel. Masukkan hanya tautan rujukan yang relevan sebagai bagian dari pembahasan.
+- **Tautan eksternal.** Sertakan minimal satu tautan ke sumber otoritatif yang relevan pada artikel Pilar. Gunakan frasa netral sebagai teks tautan rujukan.
