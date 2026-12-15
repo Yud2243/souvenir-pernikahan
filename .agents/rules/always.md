@@ -66,10 +66,11 @@ Setiap halaman artikel wajib memiliki seluruh elemen berikut:
 ## 7. Integrasi Hub & Verifikasi Sebelum Push ke GitHub
 - Daftarkan artikel baru ke `blog.html` (kartu + JSON-LD `blogPost` + angka total artikel), `penulis.html` (kartu + statistik jumlah artikel), `sitemap.xml` (URL baru + update `lastmod` `/`, `/blog`, `/penulis` ke tanggal hari ini), dan `llms.txt`.
 - Sebelum `git push`, selalu jalankan verifikasi akhir otomatis: cek validitas JSON-LD & XML sitemap, pastikan seluruh `<img src>` eksis dan unik untuk cover, tautan TOC `#id` valid, nol titik dua pada title/judul, nol `--`/`&mdash;` pada daftar poin, serta hapus file skrip sementara di `scratch/` (jangan hapus `scratch/server.js`).
-- Periksa tampilan di HP dan desktop serta fungsi daftar isi, FAQ, tautan tab baru, WhatsApp, dan salin tautan. Setelah deployment berhasil, cek halaman publik dan kartu artikel di Blog serta Penulis.
+- Periksa tampilan di HP dan desktop serta fungsi daftar isi, FAQ, tautan tab baru, WhatsApp, dan salin tautan.
+- Setelah halaman artikel selesai dan semua verifikasi lokal lulus, langsung commit dan push perubahan artikel beserta aset dan indeksnya. Setelah deployment berhasil, cek halaman publik dan kartu artikel di Blog serta Penulis.
 
 ## 8. Aturan Isi, Panjang & Gaya Penulisan
-- **Panjang isi artikel** (dihitung dari `<h1>` sampai `Kesimpulan`, tanpa metadata): Artikel Pilar sekitar **2.000 kata** dan setiap Artikel Cluster sekitar **1.200 kata**.
+- **Panjang isi artikel Pilar dan Cluster** adalah **800 sampai 1.200 kata**, dihitung dari `<h1>` sampai `Kesimpulan` dengan mengecualikan metadata.
 - **Struktur jawaban lebih dulu.** Bagian isi dimulai dengan Jawaban Singkat, lalu `Ringkasan`, lalu pembahasan. Dalam brief yang perlu dikembangkan, buka setiap `H2` dengan jawaban yang jelas dan bisa dipahami tanpa konteks tambahan.
 - **Heading berbentuk pertanyaan:** minimal 40 persen `H2`/`H3` ditulis sebagai pertanyaan natural yang realistis diketik atau diucapkan pengguna.
 - **Kepadatan data:** Pilar memuat minimal 2 data spesifik dan Cluster minimal 1 data spesifik, masing-masing dengan sumber dan periode. Letakkan data terpenting di 30 persen pertama artikel.
