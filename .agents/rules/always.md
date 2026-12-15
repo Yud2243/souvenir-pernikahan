@@ -12,7 +12,8 @@ Selalu ikuti seluruh aturan berikut setiap kali membuat atau memperbarui artikel
 - Untuk naskah yang sudah ditulis, utamakan kesetiaan terhadap sumber saat menerapkan panduan panjang, gaya, judul, dan struktur tulisan. Gunakan ringkasan, tabel, serta FAQ dari naskah jika tersedia. Tambahkan substansi atau data baru hanya atas instruksi pengguna. Ambil metadata dan label navigasi dari informasi pada sumber.
 
 ## 1. Desain, Template & Aksesibilitas Tombol
-- Gunakan `blog/sendok-garpu-souvenir-pernikahan.html` sebagai acuan desain. Ikuti komponen header, navbar, sampul, daftar isi, ringkasan, kotak Baca juga, tabel, CTA, kotak penulis Yudi Abraham, kartu Artikel Terkait, footer, WhatsApp mengambang, dan Back-to-Top. Gunakan stylesheet dan skrip bersama dari template tersebut.
+- Gunakan `blog/sendok-garpu-souvenir-pernikahan.html` sebagai acuan desain dan urutan komponen. Ikuti komponen header, navbar, sampul, daftar isi, ringkasan, kotak Baca juga, tabel, CTA, kotak penulis Yudi Abraham, kartu Artikel Terkait, footer, WhatsApp mengambang, dan Back-to-Top. Gunakan stylesheet dan skrip bersama dari template tersebut. Isi, gambar, dan tautan tetap mengikuti naskah masing-masing artikel.
+- Susun bagian atas sesuai acuan. Tampilkan breadcrumb, header artikel, sampul, daftar isi, Jawaban Singkat, Ringkasan, lalu pembahasan.
 - Gunakan `font-family` yang sama persis dengan template artikel. Tetapkan ukuran yang sama di mobile dan desktop, yaitu `12pt` untuk teks isi dan paragraf, `18pt` untuk `H1`, `16pt` untuk `H2`, serta `14pt` untuk `H3`.
 - Terapkan jarak baris single dengan `line-height: 1` atau nilai single yang setara di stylesheet proyek. Gunakan `margin-bottom: 6pt` setelah setiap paragraf. Terapkan kedua nilai secara konsisten di mobile dan desktop.
 - Pastikan seluruh tombol CTA/WhatsApp (`.gs-button`, `.gs-button--whatsapp`, `.gs-button--primary`) di dalam `.gs-article__body`, `.gs-article__cta`, dan `.gs-article__product-rec` memiliki teks solid kontras tinggi (`#ffffff`, tidak transparan, dan tanpa garis bawah link body), **tanpa mengubah posisi atau tata letak bawaan tombol** (`.gs-article__product-rec-action`).
@@ -31,7 +32,7 @@ Setiap halaman artikel wajib memiliki seluruh elemen berikut:
 - Untuk label dalam `<li>`, gunakan format seperti `<li><strong>Label.</strong> Kalimat lanjutan...</li>`. Hindari `--`, `&mdash;`, dan em dash sebagai pemisah label.
 - **Internal Link**:
   - Letakkan tautan kontekstual di paragraf yang membahas halaman tujuannya. Gunakan kartu Artikel Terkait sesuai template.
-  - Tambahkan **Baca juga** langsung setelah pembahasan `H2` pertama, kedua, atau keduanya. Pilih artikel blog yang sudah terbit dan berkaitan langsung dengan bagian tersebut. Tempatkan rekomendasi sebelum penutup artikel.
+  - Tempatkan **Baca juga** di akhir pembahasan `H2` kedua dan ketiga seperti pada acuan. Sesuaikan posisi dengan bagian pembahasan yang tersedia dan pilih artikel blog terbit yang berkaitan langsung. Letakkan kotak rekomendasi sebelum penutup artikel.
   - Pisahkan **Baca juga** dari paragraf dengan kotak sorotan `.gs-article__baca-juga` atau `<blockquote>` yang memakai gaya kotak tersebut. Gunakan format `Baca juga "teks tautan"` dengan tanda petik ganda di luar elemen `<a>`.
   - Gunakan jarak luar vertikal `2rem` dan jarak dalam `1.05rem 1.5rem` dari stylesheet bersama pada desktop dan mobile. Biarkan teks membungkus sesuai lebar layar.
   - Tautan ke halaman katalog (`/paket`, `/paket/souvenir-modern`, `/paket/souvenir-tradisional`).
@@ -40,7 +41,7 @@ Setiap halaman artikel wajib memiliki seluruh elemen berikut:
   - Buka semua tautan internal di area artikel, termasuk tautan daftar isi, di tab baru dengan `target="_blank" rel="noopener noreferrer"`. Pastikan setiap fragmen `#id` tetap mengarah ke bagian yang sesuai.
 - **Topik Terkait dan Bagikan.** Gunakan `.gs-article__tags-share` untuk menampilkan tag topik di sebelah tombol bagikan ke WhatsApp dan salin tautan. Untuk masing-masing tag, gunakan URL `/blog?q=...` dengan kata kunci yang memunculkan hasil relevan.
 - **Bagian FAQ** (`.gs-article__faq-wrap` akordeon) yang selaras 1-banding-1 dengan `FAQPage` di Schema JSON-LD. Minimal 5 pertanyaan untuk Pilar dan 3 pertanyaan untuk Cluster. Pada file sumber `.md`, pertanyaan ditulis sebagai H2 biasa tanpa tulisan "FAQ" pada heading, lalu dikumpulkan menjadi akordeon saat dikonversi ke HTML.
-- **Penutup artikel.** Akhiri isi artikel dengan `Kesimpulan` yang langsung diikuti bagian `Pertanyaan yang Sering Ditanyakan` (FAQ). Gunakan judul yang sama di daftar isi. Letakkan CTA, rekomendasi produk, dan ajakan lain sebelum Kesimpulan. Tempatkan profil penulis, tombol bagikan, dan kartu terkait di luar isi utama artikel.
+- **Urutan penutup.** Ikuti acuan Sendok Garpu dengan urutan `Kesimpulan`, kotak CTA, `Pertanyaan yang Sering Ditanyakan` (FAQ), rekomendasi produk, profil penulis, Topik Terkait dan Bagikan, lalu Artikel Terkait. Gunakan `Pertanyaan yang Sering Ditanyakan` juga di daftar isi.
 
 ## 3. Aturan Gambar Header & Gambar Isi
 - Wajib tampilkan **satu gambar utama dan minimal satu gambar pendukung yang relevan** di dalam artikel. Thumbnail sampul untuk kartu blog berada di luar hitungan ini.
