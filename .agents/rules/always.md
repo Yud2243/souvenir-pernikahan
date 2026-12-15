@@ -40,7 +40,7 @@ Setiap halaman artikel wajib memiliki seluruh elemen berikut:
   - Buka semua tautan internal di area artikel, termasuk tautan daftar isi, di tab baru dengan `target="_blank" rel="noopener noreferrer"`. Pastikan setiap fragmen `#id` tetap mengarah ke bagian yang sesuai.
 - **Topik Terkait dan Bagikan.** Gunakan `.gs-article__tags-share` untuk menampilkan tag topik di sebelah tombol bagikan ke WhatsApp dan salin tautan. Untuk masing-masing tag, gunakan URL `/blog?q=...` dengan kata kunci yang memunculkan hasil relevan.
 - **Bagian FAQ** (`.gs-article__faq-wrap` akordeon) yang selaras 1-banding-1 dengan `FAQPage` di Schema JSON-LD. Minimal 5 pertanyaan untuk Pilar dan 3 pertanyaan untuk Cluster. Pada file sumber `.md`, pertanyaan ditulis sebagai H2 biasa tanpa tulisan "FAQ" pada heading, lalu dikumpulkan menjadi akordeon saat dikonversi ke HTML.
-- **Kesimpulan**: gunakan judul `Kesimpulan` (jangan gunakan `Kesimpulan Praktis`).
+- **Penutup artikel.** Akhiri isi artikel dengan `Kesimpulan` yang langsung diikuti bagian `Pertanyaan Umum` (FAQ). Letakkan CTA, rekomendasi produk, dan ajakan lain sebelum Kesimpulan. Tempatkan profil penulis, tombol bagikan, dan kartu terkait di luar isi utama artikel.
 
 ## 3. Aturan Gambar Header & Gambar Isi
 - Wajib tampilkan **satu gambar utama dan minimal satu gambar pendukung yang relevan** di dalam artikel. Thumbnail sampul untuk kartu blog berada di luar hitungan ini.
