@@ -12,11 +12,11 @@ Selalu ikuti seluruh aturan berikut setiap kali membuat atau memperbarui artikel
 - Untuk naskah yang sudah ditulis, utamakan kesetiaan terhadap sumber saat menerapkan panduan panjang, gaya, judul, dan struktur tulisan. Gunakan ringkasan, tabel, serta FAQ dari naskah jika tersedia. Tambahkan substansi atau data baru hanya atas instruksi pengguna. Ambil metadata dan label navigasi dari informasi pada sumber.
 
 ## 1. Desain, Template & Aksesibilitas Tombol
-- Samakan desain HTML, header/navbar, footer (`SEKATA` / `Saka Souvenir`), author box (`Yudi Abraham`), WhatsApp float, dan tombol Back-to-Top dengan artikel terbaru di folder `blog/` (`assets/css/style.min.css?v=18`, `assets/js/main.min.js`).
+- Gunakan `blog/sendok-garpu-souvenir-pernikahan.html` sebagai acuan desain. Ikuti komponen header, navbar, sampul, daftar isi, ringkasan, kotak Baca juga, tabel, CTA, kotak penulis Yudi Abraham, kartu Artikel Terkait, footer, WhatsApp mengambang, dan Back-to-Top. Gunakan stylesheet dan skrip bersama dari template tersebut.
 - Gunakan `font-family` yang sama persis dengan template artikel. Tetapkan ukuran yang sama di mobile dan desktop, yaitu `12pt` untuk teks isi dan paragraf, `18pt` untuk `H1`, `16pt` untuk `H2`, serta `14pt` untuk `H3`.
 - Terapkan jarak baris single dengan `line-height: 1` atau nilai single yang setara di stylesheet proyek. Gunakan `margin-bottom: 6pt` setelah setiap paragraf. Terapkan kedua nilai secara konsisten di mobile dan desktop.
 - Pastikan seluruh tombol CTA/WhatsApp (`.gs-button`, `.gs-button--whatsapp`, `.gs-button--primary`) di dalam `.gs-article__body`, `.gs-article__cta`, dan `.gs-article__product-rec` memiliki teks solid kontras tinggi (`#ffffff`, tidak transparan, dan tanpa garis bawah link body), **tanpa mengubah posisi atau tata letak bawaan tombol** (`.gs-article__product-rec-action`).
-- Sertakan bagian CTA yang jelas, menonjol, rapi, dan relevan dengan artikel. Gunakan komponen CTA template dan label tindakan seperti **Konsultasi via WhatsApp**. Perlakukan label teknis `CTA` sebagai penanda komponen saat mengonversi naskah.
+- Sertakan bagian CTA yang jelas, menonjol, rapi, dan relevan dengan artikel. Ikuti susunan template berupa heading, penjelasan singkat, dan tombol dengan label tindakan seperti **Konsultasi via WhatsApp**. Pastikan label muat di layar sempit. Perlakukan label teknis `CTA` sebagai penanda komponen saat mengonversi naskah.
 
 ## 2. Struktur & Elemen Wajib pada Setiap Artikel
 Setiap halaman artikel wajib memiliki seluruh elemen berikut:
