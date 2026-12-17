@@ -23,7 +23,42 @@ function validateItem(slug, item, type) {
 function productPrice(item) { return item.public_price === undefined ? 'Hubungi kami untuk informasi harga.' : priceText(item); }
 function image(item, alt) { return item.image ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(alt)}" loading="lazy" width="600" height="450">` : ''; }
 function layout(title, description, body, metaTitle) {
-  return `<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(metaTitle || title)} | Souvenir Pernikahan</title><meta name="description" content="${escapeHtml(description || title)}"><link rel="stylesheet" href="/assets/css/style.min.css?v=18"><style>.saka-generated{max-width:850px;margin:3rem auto;padding:0 1.25rem}.saka-generated img{max-width:100%;height:auto}.saka-generated-content{white-space:pre-wrap;line-height:1.8}.saka-generated a{color:inherit}</style></head><body><main class="saka-generated"><nav><a href="/">Beranda</a> / <a href="/paket">Katalog</a> / <a href="/blog">Artikel</a> / <a href="/kontak">Kontak</a></nav>${body}</main></body></html>`;
+  return `<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>${escapeHtml(metaTitle || title)} | Souvenir Pernikahan</title>
+  <meta name="description" content="${escapeHtml(description || title)}">
+  <link rel="stylesheet" href="/assets/css/style.min.css?v=19">
+  <style>
+    body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+    .saka-generated { width: 100%; max-width: 850px; margin: 3rem auto; padding: 0 1.25rem; }
+    .saka-generated img { max-width: 100%; height: auto; }
+    .saka-generated-content { white-space: pre-wrap; line-height: 1.8; }
+    .saka-generated a:not(.gs-button) { color: inherit; }
+    .saka-generated nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 1.5rem; font-size: 0.9rem; }
+    .saka-generated nav .gs-button { margin-left: auto; }
+    .gs-footer { margin-top: auto; padding-top: 0; }
+  </style>
+</head>
+<body>
+  <main class="saka-generated">
+    <nav aria-label="Navigasi utama">
+      <a href="/">Beranda</a>
+      <a href="/paket">Katalog</a>
+      <a href="/blog">Artikel</a>
+      <a href="/kontak" class="gs-button gs-button--secondary gs-button--sm">Kontak</a>
+    </nav>
+    ${body}
+  </main>
+  <footer class="gs-footer">
+    <div class="gs-container gs-footer__bottom">
+      <span>SEKATA Souvenir Pernikahan</span>
+      <a href="/kontak" class="gs-button gs-button--outline gs-button--sm">Kontak Kami</a>
+    </div>
+  </footer>
+</body>
+</html>`;
 }
 function productPage(slug, item) {
   const title = escapeHtml(item.name);

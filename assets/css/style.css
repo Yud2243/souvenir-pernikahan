@@ -685,7 +685,19 @@ body > header .gs-navbar {
 }
 
 .gs-navbar__cta {
-  margin-left: 0.5rem;
+  display: flex;
+  gap: 0.75rem;
+}
+
+@media (min-width: 992px) and (max-width: 1100px) {
+  .gs-navbar__brand-text {
+    font-size: 1.1rem;
+  }
+
+  .gs-navbar__nav .gs-navbar__link,
+  .gs-navbar__nav .gs-dropdown__toggle {
+    padding-inline: 0.45rem;
+  }
 }
 
 /* Hamburger */
@@ -826,6 +838,34 @@ body > header .gs-navbar {
   margin-top: 0.5rem;
   padding-top: 0.75rem;
   border-top: 1px solid var(--gs-border);
+}
+
+.gs-navbar__link.gs-button,
+.gs-navbar__mobile-link.gs-button {
+  display: inline-flex;
+  justify-content: center;
+  border: 1.5px solid currentColor;
+  border-radius: var(--gs-radius-pill);
+  color: var(--gs-terracotta-800);
+  font-weight: 600;
+}
+
+.gs-navbar__link.gs-button {
+  padding: 0.5rem 1.1rem;
+  font-size: 0.85rem;
+}
+
+.gs-navbar__mobile-link.gs-button {
+  margin-top: 0.5rem;
+  padding-inline: 1rem;
+  background-color: var(--gs-white);
+}
+
+.gs-navbar__link.gs-button:hover,
+.gs-navbar__mobile-link.gs-button:hover,
+.gs-navbar .gs-button[aria-current="page"] {
+  color: var(--gs-terracotta-900);
+  box-shadow: inset 0 0 0 1px currentColor;
 }
 
 /* ============================================================
@@ -1785,6 +1825,10 @@ body > header .gs-navbar {
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
+}
+
+.gs-footer__contact-list .gs-button {
+  align-self: flex-start;
 }
 
 .gs-footer__contact-link {
