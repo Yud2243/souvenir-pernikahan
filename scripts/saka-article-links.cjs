@@ -27,12 +27,12 @@ function renderArticleLinks(content, entries, domain, escape) {
   let cursor = 0;
   for (const match of matches) {
     if (match.offset < cursor) continue;
-    body.push(escape(text.slice(cursor, match.offset)), `<a href="${escape(match.path)}">${escape(match.value)}</a>`);
+    body.push(escape(text.slice(cursor, match.offset)), `<a href="${escape(match.path)}" target="_blank" rel="noopener noreferrer">${escape(match.value)}</a>`);
     links.delete(match.path);
     cursor = match.offset + match.value.length;
   }
   body.push(escape(text.slice(cursor)));
-  const related = links.size > 0 ? `<nav aria-label="Baca juga"><h2>Baca juga</h2><ul>${Array.from(links, ([url, title]) => `<li><a href="${escape(url)}">${escape(title)}</a></li>`).join('')}</ul></nav>` : '';
+  const related = links.size > 0 ? `<nav aria-label="Baca juga"><h2>Baca juga</h2><ul>${Array.from(links, ([url, title]) => `<li><a href="${escape(url)}" target="_blank" rel="noopener noreferrer">${escape(title)}</a></li>`).join('')}</ul></nav>` : '';
   return { body: body.join(''), related };
 }
 
