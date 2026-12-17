@@ -33,7 +33,7 @@ Setiap halaman artikel wajib memiliki seluruh elemen berikut:
 - **Internal Link**:
   - Letakkan tautan kontekstual di paragraf yang membahas halaman tujuannya. Gunakan kartu Artikel Terkait sesuai template.
   - Tempatkan **Baca juga** di akhir pembahasan `H2` kedua dan ketiga seperti pada acuan. Sesuaikan posisi dengan bagian pembahasan yang tersedia dan pilih artikel blog terbit yang berkaitan langsung. Letakkan kotak rekomendasi sebelum penutup artikel.
-  - Pisahkan **Baca juga** dari paragraf dengan kotak sorotan `.gs-article__baca-juga` atau `<blockquote>` yang memakai gaya kotak tersebut. Gunakan format `Baca juga "teks tautan"` dengan tanda petik ganda di luar elemen `<a>`.
+  - Pisahkan **Baca juga** dari paragraf dengan kotak sorotan `.gs-article__baca-juga` atau `<blockquote>` yang memakai gaya kotak tersebut. Gunakan format `Baca juga: teks tautan` tanpa tanda petik. Cetak tebal teks tautan dengan `<strong>` di dalam elemen `<a>`.
   - Gunakan jarak luar vertikal `2rem` dan jarak dalam `1.05rem 1.5rem` dari stylesheet bersama pada desktop dan mobile. Biarkan teks membungkus sesuai lebar layar.
   - Tautan ke halaman katalog (`/paket`, `/paket/souvenir-modern`, `/paket/souvenir-tradisional`).
   - **Minimal 2 internal link kontekstual di dalam isi artikel yang mengarah langsung ke beranda `/`** (misalnya dengan anchor `souvenir pernikahan`, `vendor souvenir pernikahan`, atau `SEKATA Souvenir Pernikahan`) untuk mengangkat beranda di pencarian Google.
