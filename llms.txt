@@ -19,6 +19,7 @@
 - [Portofolio Karya](https://souvenirpernikahan.web.id/portofolio.html): Galeri dokumentasi hasil produksi asli dan testimoni.
 - [Detail Portofolio](https://souvenirpernikahan.web.id/detail-portofolio.html): Halaman visualisasi detail souvenir lengkap dalam konteks pernikahan dan spesifikasi produk.
 - [Tentang Kami](https://souvenirpernikahan.web.id/tentang.html): Profil, nilai-nilai, dan standar kualitas pengerjaan.
+- [Kontak](https://souvenirpernikahan.web.id/kontak): Konsultasi via WhatsApp, alamat galeri, jam buka, dan petunjuk arah di Malang.
 - [Blog & Inspirasi](https://souvenirpernikahan.web.id/blog.html): Artikel panduan, tips anggaran, dan ide kemasan souvenir.
 - [Kebijakan Privasi](https://souvenirpernikahan.web.id/kebijakan-privasi.html): Kebijakan privasi data pemesanan dan konsultasi.
 

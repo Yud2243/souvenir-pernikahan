@@ -1,0 +1,86 @@
+.gs-contact {
+  padding-block: clamp(2rem, 5vw, 4rem);
+}
+
+.gs-contact .gs-container {
+  max-width: 1080px;
+}
+
+.gs-contact__grid {
+  display: grid;
+  gap: clamp(1rem, 3vw, 1.75rem);
+}
+
+@media (min-width: 768px) {
+  .gs-contact__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.gs-contact__card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.8rem;
+  padding: clamp(1.4rem, 3.5vw, 2.35rem);
+  background: var(--gs-white);
+  border: 1px solid var(--gs-border);
+  border-radius: var(--gs-radius-lg);
+  box-shadow: var(--gs-shadow-card);
+}
+
+.gs-contact__card--consultation {
+  background: var(--gs-green-50);
+  border-color: var(--gs-green-300);
+}
+
+.gs-contact__card h2 {
+  font-size: clamp(1.4rem, 2.4vw, 1.85rem);
+}
+
+.gs-contact__card p,
+.gs-contact__card address {
+  color: var(--gs-muted);
+}
+
+.gs-contact__card address {
+  font-style: normal;
+}
+
+.gs-contact__card .gs-contact__number {
+  font-size: clamp(1.15rem, 2.1vw, 1.4rem);
+  font-weight: 700;
+  color: var(--gs-green-900);
+}
+
+.gs-contact__hours strong {
+  color: var(--gs-text);
+}
+
+.gs-contact__actions {
+  padding-top: 0.5rem;
+  margin-top: auto;
+}
+
+.gs-contact__actions .gs-button {
+  max-width: 100%;
+  justify-content: center;
+  text-align: center;
+  white-space: normal;
+}
+
+.gs-contact-skip-link {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 1100;
+  clip-path: inset(50%);
+  background: var(--gs-white);
+  color: var(--gs-green-950);
+  padding: 0.65rem 1rem;
+  border-radius: var(--gs-radius-sm);
+}
+
+.gs-contact-skip-link:focus {
+  clip-path: none;
+}

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
   Souvenir Pernikahan — Sitemap XML (2026-2027 SEO / AEO / GEO Optimized — Clean URLs)
-  Last updated: 2026-12-15
+  Last updated: 2026-12-17
 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   
@@ -60,6 +60,13 @@
   <url>
     <loc>https://souvenirpernikahan.web.id/tentang</loc>
     <lastmod>2026-11-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://souvenirpernikahan.web.id/kontak</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
