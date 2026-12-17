@@ -28,7 +28,7 @@ Setiap halaman artikel wajib memiliki seluruh elemen berikut:
 - **Kotak Ringkasan AEO** (`.gs-article__key-takeaway`): gunakan judul singkat **`Ringkasan`** pada `.gs-article__key-takeaway-head` (jangan gunakan judul panjang seperti *"Ringkasan Inti dan Jawaban Cepat"*). Isinya 3 sampai 5 poin singkat.
 - **Alt teks deskriptif** pada seluruh elemen `<img>`.
 - **Tabel** perbandingan/ringkasan (`.gs-article__table` dalam `.gs-article__table-wrapper`), meskipun file sumber `.md` tidak menuliskan tabel secara eksplisit.
-- **Daftar poin.** Utamakan poin bullet (`<ul>`) untuk daftar di isi artikel, termasuk tahapan yang tetap dapat diikuti dari urutan poin. Gunakan daftar bernomor (`<ol>`) jika pembaca perlu merujuk nomor langkah tertentu.
+- **Daftar poin.** Utamakan poin bullet (`<ul>`) untuk pernyataan pendek yang berurutan dan membahas aspek berbeda dari satu topik. Gabungkan kalimat yang menjelaskan satu aspek dalam satu poin. Pertahankan kalimat pengantar tabel sebagai paragraf. Gunakan poin juga untuk daftar di isi artikel, termasuk tahapan yang tetap dapat diikuti dari urutan poin. Gunakan daftar bernomor (`<ol>`) jika pembaca perlu merujuk nomor langkah tertentu.
 - Untuk label dalam `<li>`, gunakan format seperti `<li><strong>Label.</strong> Kalimat lanjutan...</li>`. Hindari `--`, `&mdash;`, dan em dash sebagai pemisah label.
 - **Internal Link**:
   - Letakkan tautan kontekstual di paragraf yang membahas halaman tujuannya. Gunakan kartu Artikel Terkait sesuai template.
