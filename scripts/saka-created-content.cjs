@@ -29,7 +29,7 @@ function layout(title, description, body, metaTitle) {
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>${escapeHtml(metaTitle || title)} | Souvenir Pernikahan</title>
   <meta name="description" content="${escapeHtml(description || title)}">
-  <link rel="stylesheet" href="/assets/css/style.min.css?v=19">
+  <link rel="stylesheet" href="/assets/css/style.min.css?v=20">
   <style>
     body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
     .saka-generated { width: 100%; max-width: 850px; margin: 3rem auto; padding: 0 1.25rem; }
@@ -37,7 +37,6 @@ function layout(title, description, body, metaTitle) {
     .saka-generated-content { white-space: pre-wrap; line-height: 1.8; }
     .saka-generated a:not(.gs-button) { color: inherit; }
     .saka-generated nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 1.5rem; font-size: 0.9rem; }
-    .saka-generated nav .gs-button { margin-left: auto; }
     .gs-footer { margin-top: auto; padding-top: 0; }
   </style>
 </head>
@@ -46,8 +45,8 @@ function layout(title, description, body, metaTitle) {
     <nav aria-label="Navigasi utama">
       <a href="/">Beranda</a>
       <a href="/paket">Katalog</a>
-      <a href="/blog">Artikel</a>
-      <a href="/kontak" class="gs-button gs-button--secondary gs-button--sm">Kontak</a>
+      <a href="/blog">Blog</a>
+      <a href="/kontak">Kontak</a>
     </nav>
     ${body}
   </main>
