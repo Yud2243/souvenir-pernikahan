@@ -42,6 +42,7 @@ Setiap halaman artikel wajib memiliki seluruh elemen berikut:
 - **Topik Terkait dan Bagikan.** Gunakan `.gs-article__tags-share` untuk menampilkan tag topik di sebelah tombol bagikan ke WhatsApp dan salin tautan. Untuk masing-masing tag, gunakan URL `/blog?q=...` dengan kata kunci yang memunculkan hasil relevan.
 - **Bagian FAQ** (`.gs-article__faq-wrap` akordeon) yang selaras 1-banding-1 dengan `FAQPage` di Schema JSON-LD. Minimal 5 pertanyaan untuk Pilar dan 3 pertanyaan untuk Cluster. Pada file sumber `.md`, pertanyaan ditulis sebagai H2 biasa tanpa tulisan "FAQ" pada heading, lalu dikumpulkan menjadi akordeon saat dikonversi ke HTML.
 - **Urutan penutup.** Ikuti acuan Sendok Garpu dengan urutan `Kesimpulan`, kotak CTA, `Pertanyaan yang Sering Ditanyakan` (FAQ), rekomendasi produk, profil penulis, Topik Terkait dan Bagikan, lalu Artikel Terkait. Gunakan `Pertanyaan yang Sering Ditanyakan` juga di daftar isi.
+- **Kotak penulis.** Gunakan markup, foto, jabatan, bio, dan tautan profil dari `scripts/saka-article-author.html` agar tampil seragam di seluruh artikel.
 
 ## 3. Aturan Gambar Header & Gambar Isi
 - Wajib tampilkan **satu gambar utama dan minimal satu gambar pendukung yang relevan** di dalam artikel. Thumbnail sampul untuk kartu blog berada di luar hitungan ini.

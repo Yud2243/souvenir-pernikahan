@@ -1,8 +1,11 @@
 'use strict';
 
+const { readFileSync } = require('node:fs');
+const { join } = require('node:path');
 const { renderArticleLinks } = require('./saka-article-links.cjs');
 const { escapeHtml, priceText } = require('./saka-product-editor.cjs');
 
+const articleAuthorProfile = readFileSync(join(__dirname, 'saka-article-author.html'), 'utf8').trim();
 const MAX_TEXT = 200000;
 function validateText(value, field, required = false) {
   if (value === undefined && !required) return;
@@ -29,13 +32,13 @@ function layout(title, description, body, metaTitle) {
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>${escapeHtml(metaTitle || title)} | Souvenir Pernikahan</title>
   <meta name="description" content="${escapeHtml(description || title)}">
-  <link rel="stylesheet" href="/assets/css/style.min.css?v=20">
+  <link rel="stylesheet" href="/assets/css/style.min.css?v=21">
   <style>
     body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
     .saka-generated { width: 100%; max-width: 850px; margin: 3rem auto; padding: 0 1.25rem; }
     .saka-generated img { max-width: 100%; height: auto; }
     .saka-generated-content { white-space: pre-wrap; line-height: 1.8; }
-    .saka-generated a:not(.gs-button) { color: inherit; }
+    .saka-generated a:not(.gs-button):not(:where(.gs-article__author-box a)) { color: inherit; }
     .saka-generated nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 1.5rem; font-size: 0.9rem; }
     .gs-footer { margin-top: auto; padding-top: 0; }
   </style>
@@ -66,7 +69,14 @@ function productPage(slug, item) {
 }
 function articlePage(slug, item) {
   const { body, related } = renderArticleLinks(item.content, item.internal_links, 'souvenirpernikahan.web.id', escapeHtml);
-  return layout(item.title, item.meta_description || item.excerpt, `<article><h1>${escapeHtml(item.title)}</h1>${image(item, item.title)}<div class="saka-generated-content">${body}</div>${related}</article>`, item.meta_title);
+  return layout(item.title, item.meta_description || item.excerpt, `
+    <article>
+      <h1>${escapeHtml(item.title)}</h1>
+      ${image(item, item.title)}
+      <div class="saka-generated-content">${body}</div>
+      ${articleAuthorProfile}
+      ${related}
+    </article>`, item.meta_title);
 }
 function productSection(products) {
   if (!products.length) return '';
