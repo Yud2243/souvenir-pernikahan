@@ -1256,10 +1256,12 @@
   const authorGrid = document.getElementById('gs-author-articles-grid');
   const authorMoreBtn = document.getElementById('gs-author-load-more-btn') || document.getElementById('gs-author-more-btn');
   const authorMoreWrap = document.getElementById('gs-author-load-more-wrap') || document.getElementById('gs-author-articles-actions');
+  const authorShowAll = document.getElementById('gs-author-show-all');
 
   if (authorGrid && authorMoreBtn) {
     const cards = Array.from(authorGrid.querySelectorAll('.gs-author-post-card'));
     const total = cards.length;
+    const showAllText = authorShowAll?.querySelector('.gs-articles-all-link__text');
 
     // Sync total article stat if present
     const statEl = document.getElementById('gs-author-stat-articles');
@@ -1278,6 +1280,14 @@
 
     function renderAuthorDisplay(isInitialLoad) {
       const limit = getInitialLimit();
+
+      if (authorShowAll) {
+        authorShowAll.style.display = total > limit ? '' : 'none';
+        authorShowAll.setAttribute('aria-expanded', String(isExpanded));
+        if (showAllText) {
+          showAllText.textContent = isExpanded ? 'Tutup Sebagian' : 'Lihat Semua ' + total + ' Artikel';
+        }
+      }
 
       if (total <= limit) {
         if (authorMoreWrap) authorMoreWrap.style.display = 'none';
@@ -1325,9 +1335,9 @@
       }
     }
 
-    // Toggle click handler
-    authorMoreBtn.addEventListener('click', function () {
-      this.blur();
+    // Both controls expand and collapse the same author grid.
+    function toggleAuthorDisplay(event) {
+      event.currentTarget.blur();
       isExpanded = !isExpanded;
       renderAuthorDisplay(false);
 
@@ -1337,7 +1347,10 @@
           heading.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
       }
-    });
+    }
+
+    authorMoreBtn.addEventListener('click', toggleAuthorDisplay);
+    if (authorShowAll) authorShowAll.addEventListener('click', toggleAuthorDisplay);
 
     // Handle screen resize when collapsed so row completeness is preserved
     let resizeTimer;
