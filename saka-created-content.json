@@ -2,13 +2,18 @@
   "version": 1,
   "products": {
     "tumbler": {
-      "name": "tumbler",
-      "description": "gelas tumbler dengan desain yang elegan",
+      "name": "Souvenir Pernikahan Tumbler Mug Hitam Bergagang",
+      "description": "Tumbler mug hitam ini memiliki gagang di sisi gelas, tutup bening, dan aksen perak pada bagian bibir. Bentuknya menyerupai mug kopi dan dapat dipilih sebagai souvenir pernikahan untuk menemani rutinitas minum tamu setelah acara.\n\nSaat meminta penawaran, sampaikan jumlah kebutuhan dan tema acara Anda untuk mengonfirmasi bahan, kapasitas, minimum pemesanan, serta pilihan kemasan yang tersedia.",
       "public_price": 80000,
       "public_price_max": 120000,
       "image": "/assets/images/saka/4818876eb46a8407d4e79dd70ed9c5ea8d5638e8438a4383752edbb07a3e2049-wl4efx7aewea.png",
       "details": {
-        "category": "Souvenir Modern"
+        "category": "Souvenir Modern",
+        "badge": "Tumbler Mug Pernikahan",
+        "summary": "Tumbler mug hitam dengan gagang samping, tutup bening, dan aksen perak pada bibir gelas. Pilihan souvenir pernikahan untuk tamu yang menyukai bentuk mug kopi.",
+        "design": "Mug silinder dengan gagang samping dan tutup bening",
+        "color": "Hitam dengan aksen perak",
+        "image_alt": "Tumbler mug hitam bergagang dengan tutup bening dan aksen perak"
       }
     }
   },

@@ -27,7 +27,7 @@ function validateItem(slug, item, type) {
       if (field === 'gallery') {
         if (!Array.isArray(value) || value.length > 10 || value.some(image => typeof image !== 'string' || !/^\/assets\/images\/saka\/[a-f0-9]{64}-[a-z0-9]{12}\.(?:jpg|jpeg|png|webp)$/.test(image))) throw new Error('Galeri produk tidak valid.');
       } else {
-        if (!['category', 'summary', 'material', 'size', 'minimum_order', 'packaging', 'customization', 'meta_title', 'meta_description', 'image_alt'].includes(field)) throw new Error('Detail produk tidak didukung: ' + field);
+        if (!['category', 'badge', 'summary', 'design', 'color', 'material', 'size', 'minimum_order', 'packaging', 'customization', 'meta_title', 'meta_description', 'image_alt'].includes(field)) throw new Error('Detail produk tidak didukung: ' + field);
         validateText(value, field);
       }
     }

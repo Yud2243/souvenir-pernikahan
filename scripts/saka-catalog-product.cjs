@@ -7,7 +7,7 @@ const categories = {
   tradisional: { name: 'Souvenir Tradisional', path: '/paket/souvenir-tradisional', grid: 'gs-tradisional-grid' },
   modern: { name: 'Souvenir Modern', path: '/paket/souvenir-modern', grid: 'gs-modern-grid' },
 };
-const labels = { material: 'Bahan', size: 'Ukuran', minimum_order: 'Minimum Order', packaging: 'Kemasan', customization: 'Custom' };
+const labels = { design: 'Model', color: 'Warna', material: 'Bahan', size: 'Ukuran', minimum_order: 'Minimum Order', packaging: 'Kemasan', customization: 'Custom' };
 const eye = '<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 12a2 2 0 100-4 2 2 0 000 4z"/><path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"/></svg>';
 const bubble = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>';
 
@@ -32,7 +32,8 @@ function productCard(slug, item, latest) {
   const details = item.details || {};
   const category = categoryOf(item);
   const cover = item.image ? '<a href="' + url + '">' + photo(item.image, details.image_alt || item.name) + '</a>' : '';
-  const badge = details.category ? '<span class="gs-card__badge">' + escapeHtml(categories[category]?.name || details.category) + '</span>' : '';
+  const badgeText = details.badge || categories[category]?.name || details.category;
+  const badge = badgeText ? '<span class="gs-card__badge">' + escapeHtml(badgeText) + '</span>' : '';
   const summary = details.summary || item.description;
   const excerpt = summary ? '<p class="gs-card__desc" style="display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden">' + escapeHtml(summary) + '</p>' : '';
   const price = item.public_price === undefined ? '' : '<strong style="color:var(--gs-terracotta-800,#762b16);font-size:.95rem">' + escapeHtml(priceText(item)) + '</strong>';
@@ -60,6 +61,7 @@ function productPage(slug, item, reference) {
   if (pictures.length) product.image = pictures.map(image => origin + image);
   if (categoryName) product.category = categoryName;
   if (details.material) product.material = details.material;
+  if (details.color) product.color = details.color;
   product.brand = { '@type': 'Brand', name: 'SEKATA' };
   if (item.public_price !== undefined) {
     product.offers = item.public_price_max > item.public_price
