@@ -7,7 +7,8 @@ const categories = {
   tradisional: { name: 'Souvenir Tradisional', path: '/paket/souvenir-tradisional', grid: 'gs-tradisional-grid' },
   modern: { name: 'Souvenir Modern', path: '/paket/souvenir-modern', grid: 'gs-modern-grid' },
 };
-const labels = { design: 'Model', color: 'Warna', material: 'Bahan', size: 'Ukuran', minimum_order: 'Minimum Order', packaging: 'Kemasan', customization: 'Custom' };
+const orderLabels = { material: 'Bahan', size: 'Ukuran', minimum_order: 'Minimum Order', packaging: 'Kemasan' };
+const labels = { design: 'Model', color: 'Warna', ...orderLabels, customization: 'Custom' };
 const eye = '<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 12a2 2 0 100-4 2 2 0 000 4z"/><path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"/></svg>';
 const bubble = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>';
 
@@ -83,8 +84,11 @@ function productPage(slug, item, reference) {
 
   const navigation = trail.slice(0, -1).map(([name, path]) => path ? '<a href="' + path + '">' + escapeHtml(name) + '</a>' : '<span>' + escapeHtml(name) + '</span>');
   navigation.push('<span class="current" aria-current="page">' + title + '</span>');
-  const specifications = Object.entries(labels).filter(([key]) => details[key]).map(([key, label]) =>
-    '<li><span class="spec-label">' + label + '</span><span class="spec-val">' + escapeHtml(details[key]) + '</span></li>');
+  const specificationLabels = details.show_order_specs ? orderLabels : labels;
+  const specifications = Object.entries(specificationLabels)
+    .filter(([key]) => details.show_order_specs || details[key])
+    .map(([key, label]) => '<li><span class="spec-label">' + label + '</span><span class="spec-val">'
+      + escapeHtml(details[key] || 'Konfirmasi via WhatsApp') + '</span></li>');
   if (item.public_price !== undefined) specifications.push('<li><span class="spec-label">Harga</span><span class="spec-val spec-price">' + escapeHtml(priceText(item)) + '</span></li>');
   const paragraphs = (item.description || '').split(/\r?\n\s*\r?\n/).filter(text => text.trim()).map(text => '<p>' + escapeHtml(text).replace(/\r?\n/g, '<br>') + '</p>').join('');
   const gallery = pictures.length ? '<div class="pdp-gallery-col"><div class="detail-gallery-card"><div class="detail-gallery-img-wrap">'
