@@ -222,7 +222,8 @@
     // Ambil state yang tersimpan (jika pengunjung baru saja melihat produk dan menekan Back)
     let savedState = null;
     try {
-      const raw = sessionStorage.getItem(storageKey);
+      const navigation = performance.getEntriesByType('navigation')[0];
+      const raw = navigation?.type === 'back_forward' ? sessionStorage.getItem(storageKey) : null;
       if (raw) {
         savedState = JSON.parse(raw);
         // Kadaluarsa jika lebih dari 3 jam
@@ -469,12 +470,6 @@
 
     // Pulihkan posisi scroll secara presisi jika ada savedState
     if (savedState && typeof savedState.scrollY === 'number' && savedState.scrollY > 0) {
-      if ('scrollRestoration' in history) {
-        try {
-          history.scrollRestoration = 'manual';
-        } catch (e) {}
-      }
-
       function restoreScroll() {
         if (!savedState) return;
         const targetY = savedState.scrollY;
@@ -505,9 +500,6 @@
       setTimeout(restoreScroll, 60);
       setTimeout(restoreScroll, 160);
 
-      window.addEventListener('pageshow', function (event) {
-        restoreScroll();
-      });
     }
   }
 
