@@ -88,16 +88,25 @@ function insertProductsInCatalog(html, products) {
   const opening = /<div\b[^>]*\sid=(["'])gs-paket-grid\1[^>]*>/i;
   if (!opening.test(html)) throw new Error('Grid katalog gs-paket-grid tidak ditemukan di paket.html.');
 
-  const cards = products.slice().reverse().map(([slug, item]) => {
+  const cards = products.slice().reverse().map(([slug, item], index) => {
     const url = '/produk/' + slug;
     const title = escapeHtml(item.name);
-    const cover = item.image ? '<div class="gs-card__image"><a href="' + url + '">' + image(item, item.name) + '</a></div>' : '';
-    return '<article class="gs-card" data-category="saka">'
-      + cover
-      + '<div class="gs-card__body"><h3 class="gs-card__title"><a href="' + url + '">' + title + '</a></h3>'
-      + '<p class="gs-card__desc">' + escapeHtml(item.description || '') + '</p>'
-      + '<p class="gs-card__price-note"><strong>' + escapeHtml(productPrice(item)) + '</strong></p>'
-      + '<div class="gs-card__actions"><a class="gs-card__btn-detail" href="' + url + '">Lihat Detail</a></div></div></article>';
+    const label = index === 0 ? '<span class="gs-blog-card__badge-new">Produk Terbaru</span>' : '';
+    const cover = item.image ? `<a href="${url}">${image(item, item.name)}</a>` : '';
+    const inquiry = encodeURIComponent('Halo, saya tertarik konsultasi ' + item.name + '.');
+
+    return `<article class="gs-card" data-category="saka">
+      <div class="gs-card__image">${cover}${label}</div>
+      <div class="gs-card__body">
+        <h3 class="gs-card__title"><a href="${url}">${title}</a></h3>
+        <p class="gs-card__desc">${escapeHtml(item.description || '')}</p>
+        <p class="gs-card__price-note"><strong>${escapeHtml(productPrice(item))}</strong></p>
+        <div class="gs-card__actions">
+          <a class="gs-card__btn-detail" href="${url}">Lihat Detail</a>
+          <a class="gs-button gs-button--whatsapp gs-button--sm" href="https://wa.me/6282131087971?text=${inquiry}" target="_blank" rel="noopener noreferrer">Minta Penawaran</a>
+        </div>
+      </div>
+    </article>`;
   }).join('\n');
 
   return html.replace(opening, tag => tag + '\n' + cards);
