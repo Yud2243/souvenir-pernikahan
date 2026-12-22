@@ -4,6 +4,7 @@ const path = require('node:path');
 const { containsSlug, removeProductFromHtml, removeProductFromSitemap } = require('./saka-product-filter.cjs');
 const { editProductHtml } = require('./saka-product-editor.cjs');
 const { validateItem, productPage, articlePage, productSection, insertProductsInCatalog, articleSection, injectBeforeClosing } = require('./saka-created-content.cjs');
+const { categories, categoryOf } = require('./saka-catalog-product.cjs');
 const { editArticleHtml } = require('./saka-article-editor.cjs');
 const { removeArticleFromHtml } = require('./saka-article-filter.cjs');
 
@@ -16,16 +17,16 @@ if (manifest.version !== 1 || !Array.isArray(manifest.slugs) || manifest.slugs.s
 if (new Set(manifest.slugs).size !== manifest.slugs.length) throw new Error('Slug produk duplikat.');
 const edits = JSON.parse(fs.readFileSync(path.join(root, 'saka-product-edits.json'), 'utf8'));
 if (edits.version !== 1 || !edits.products || typeof edits.products !== 'object' || Array.isArray(edits.products)) throw new Error('Daftar edit produk tidak valid.');
+const created = JSON.parse(fs.readFileSync(path.join(root, 'saka-created-content.json'), 'utf8'));
 for (const [slug, edit] of Object.entries(edits.products)) {
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || !edit || typeof edit !== 'object' || Array.isArray(edit)) throw new Error('Edit produk tidak valid.');
-  for (const key of Object.keys(edit)) if (!['name', 'description', 'public_price', 'public_price_max', 'image'].includes(key)) throw new Error(`Field tidak didukung: ${key}`);
+  for (const key of Object.keys(edit)) if (!['name', 'description', 'public_price', 'public_price_max', 'image', ...(created.products[slug] ? ['details'] : [])].includes(key)) throw new Error(`Field tidak didukung: ${key}`);
   for (const field of ['name', 'description']) if (field in edit && (typeof edit[field] !== 'string' || edit[field].length > 10000)) throw new Error(`Field ${field} tidak valid.`);
   for (const field of ['public_price', 'public_price_max']) if (field in edit && (typeof edit[field] !== 'number' || !Number.isFinite(edit[field]) || edit[field] < 0 || edit[field] > 9999999999999.99)) throw new Error(`Field ${field} tidak valid.`);
   if ('public_price_max' in edit && (!('public_price' in edit) || edit.public_price_max < edit.public_price)) throw new Error('Rentang harga tidak valid.');
   if ('image' in edit && (typeof edit.image !== 'string' || !/^\/assets\/images\/saka\/[a-f0-9]{64}-[a-z0-9]{12}\.(?:jpg|jpeg|png|webp)$/.test(edit.image) || !fs.existsSync(path.join(root, edit.image.slice(1))))) throw new Error('Foto produk tidak valid atau tidak ditemukan.');
 }
 if (fs.existsSync(output)) throw new Error('Folder output sudah ada. Gunakan build yang bersih.');
-const created = JSON.parse(fs.readFileSync(path.join(root, 'saka-created-content.json'), 'utf8'));
 const articleEdits = JSON.parse(fs.readFileSync(path.join(root, 'saka-article-edits.json'), 'utf8'));
 const deletedArticles = JSON.parse(fs.readFileSync(path.join(root, 'saka-deleted-articles.json'), 'utf8'));
 if (deletedArticles.version !== 1 || !Array.isArray(deletedArticles.slugs) || deletedArticles.slugs.some(slug => typeof slug !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) || new Set(deletedArticles.slugs).size !== deletedArticles.slugs.length) throw new Error('Daftar artikel terhapus tidak valid.');
@@ -100,17 +101,23 @@ function copy(directory, target) {
 copy(root, output);
 const products = Object.entries(created.products).filter(([slug]) => !manifest.slugs.includes(slug)).map(([slug, item]) => {
   const overrides = edits.products[slug] || {};
-  const effective = { ...item, ...overrides };
+  const effective = { ...item, ...overrides, ...(overrides.details ? { details: { ...item.details, ...overrides.details } } : {}) };
   if ('public_price' in overrides && !('public_price_max' in overrides)) delete effective.public_price_max;
   validateItem(slug, effective, 'product');
   return [slug, effective];
-});
+}).reverse().sort((a, b) => (Date.parse(b[1].published_at) || 0) - (Date.parse(a[1].published_at) || 0));
 const articles = Object.entries(created.articles).filter(([slug]) => !deletedArticles.slugs.includes(slug)).map(([slug, item]) => {
   const effective = { ...item, ...(articleEdits.articles[slug] || {}) };
   validateItem(slug, effective, 'article');
   return [slug, effective];
 });
-for (const [slug, item] of products) fs.writeFileSync(path.join(output, 'produk', slug + '.html'), productPage(slug, item));
+const reference = fs.readFileSync(path.join(root, 'produk/kipas-lipat-batik-tulis-kayu-jati.html'), 'utf8');
+for (const [slug, item] of products) {
+  for (const image of item.details?.gallery || []) {
+    if (!fs.existsSync(path.join(root, image.slice(1)))) throw new Error('Foto galeri tidak ditemukan: ' + slug);
+  }
+  fs.writeFileSync(path.join(output, 'produk', slug + '.html'), productPage(slug, item, reference));
+}
 for (const [slug, item] of articles) fs.writeFileSync(path.join(output, 'blog', slug + '.html'), articlePage(slug, item));
 function addSections(file, sections) {
   const target = path.join(output, file);
@@ -121,6 +128,13 @@ addSections('index.html', productSection(products) + articleSection(articles));
 const catalogPath = path.join(output, 'paket.html');
 const catalog = fs.readFileSync(catalogPath, 'utf8');
 fs.writeFileSync(catalogPath, insertProductsInCatalog(catalog, products));
+for (const [category, { path: listing, grid }] of Object.entries(categories)) {
+  const selected = products.filter(([, item]) => categoryOf(item) === category);
+  if (!selected.length) continue;
+  const categoryPath = path.join(output, listing.slice(1) + '.html');
+  const html = fs.readFileSync(categoryPath, 'utf8');
+  fs.writeFileSync(categoryPath, insertProductsInCatalog(html, selected, grid, products[0][0]));
+}
 addSections('blog.html', articleSection(articles));
 const sitemapPath = path.join(output, 'sitemap.xml');
 const additions = products.map(([slug]) => `<url><loc>https://souvenirpernikahan.web.id/produk/${slug}</loc></url>`)

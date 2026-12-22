@@ -4,6 +4,7 @@ const { readFileSync } = require('node:fs');
 const { join } = require('node:path');
 const { renderArticleLinks } = require('./saka-article-links.cjs');
 const { escapeHtml, priceText } = require('./saka-product-editor.cjs');
+const { productCard, productPage } = require('./saka-catalog-product.cjs');
 
 const articleAuthorProfile = readFileSync(join(__dirname, 'saka-article-author.html'), 'utf8').trim();
 const MAX_TEXT = 200000;
@@ -14,12 +15,24 @@ function validateText(value, field, required = false) {
 
 function validateItem(slug, item, type) {
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || !item || typeof item !== 'object' || Array.isArray(item)) throw new Error('Konten baru tidak valid.');
-  const allowed = type === 'product' ? ['name', 'description', 'public_price', 'public_price_max', 'image'] : ['title', 'excerpt', 'content', 'image', 'meta_title', 'meta_description', 'internal_links'];
+  const allowed = type === 'product' ? ['name', 'description', 'public_price', 'public_price_max', 'image', 'details', 'published_at'] : ['title', 'excerpt', 'content', 'image', 'meta_title', 'meta_description', 'internal_links'];
   for (const field of Object.keys(item)) if (!allowed.includes(field)) throw new Error(`Field ${field} tidak didukung.`);
   validateText(item[type === 'product' ? 'name' : 'title'], 'judul', true);
   for (const field of type === 'product' ? ['description'] : ['excerpt', 'content', 'meta_title', 'meta_description']) validateText(item[field], field, field === 'content');
   if (item.image !== undefined && (typeof item.image !== 'string' || !/^\/assets\/images\/saka\/[a-f0-9]{64}-[a-z0-9]{12}\.(?:jpg|jpeg|png|webp)$/.test(item.image))) throw new Error('Alamat foto tidak valid.');
   for (const field of ['public_price', 'public_price_max']) if (field in item && (typeof item[field] !== 'number' || !Number.isFinite(item[field]) || item[field] < 0 || item[field] > 9999999999999.99)) throw new Error('Harga tidak valid.');
+  if (item.details !== undefined) {
+    if (!item.details || typeof item.details !== 'object' || Array.isArray(item.details)) throw new Error('Detail produk tidak valid.');
+    for (const [field, value] of Object.entries(item.details)) {
+      if (field === 'gallery') {
+        if (!Array.isArray(value) || value.length > 10 || value.some(image => typeof image !== 'string' || !/^\/assets\/images\/saka\/[a-f0-9]{64}-[a-z0-9]{12}\.(?:jpg|jpeg|png|webp)$/.test(image))) throw new Error('Galeri produk tidak valid.');
+      } else {
+        if (!['category', 'summary', 'material', 'size', 'minimum_order', 'packaging', 'customization', 'meta_title', 'meta_description', 'image_alt'].includes(field)) throw new Error('Detail produk tidak didukung: ' + field);
+        validateText(value, field);
+      }
+    }
+  }
+  if (item.published_at !== undefined && (typeof item.published_at !== 'string' || !Number.isFinite(Date.parse(item.published_at)))) throw new Error('Tanggal publikasi tidak valid.');
   if ('public_price_max' in item && (!('public_price' in item) || item.public_price_max < item.public_price)) throw new Error('Rentang harga tidak valid.');
 }
 
@@ -62,11 +75,6 @@ function layout(title, description, body, metaTitle) {
 </body>
 </html>`;
 }
-function productPage(slug, item) {
-  const title = escapeHtml(item.name);
-  const body = `<article><h1>${title}</h1>${image(item, item.name)}<p><strong>${escapeHtml(productPrice(item))}</strong></p><div class="saka-generated-content">${escapeHtml(item.description || '')}</div><p><a href="https://wa.me/6282131087971?text=${encodeURIComponent('Halo, saya tertarik dengan '+item.name+'.')}" target="_blank" rel="noopener noreferrer">Tanya via WhatsApp</a></p></article>`;
-  return layout(item.name, item.description, body);
-}
 function articlePage(slug, item) {
   const { body, related } = renderArticleLinks(item.content, item.internal_links, 'souvenirpernikahan.web.id', escapeHtml);
   return layout(item.title, item.meta_description || item.excerpt, `
@@ -80,35 +88,14 @@ function articlePage(slug, item) {
 }
 function productSection(products) {
   if (!products.length) return '';
-  return `<section class="gs-section" aria-labelledby="saka-created-products-title"><div class="gs-container"><h2 id="saka-created-products-title">Produk Terbaru</h2><div class="gs-grid-3">${products.map(([slug, item]) => `<article class="gs-card gs-card--product"><a href="/produk/${slug}">${image(item, item.name)}</a><div class="gs-card__body"><h3 class="gs-card__title"><a href="/produk/${slug}">${escapeHtml(item.name)}</a></h3><p class="gs-card__desc">${escapeHtml(item.description || '')}</p><p class="gs-card__price-note">${escapeHtml(productPrice(item))}</p><a href="/produk/${slug}">Lihat produk</a></div></article>`).join('')}</div></div></section>`;
+  const cards = products.map(([slug, item], index) => productCard(slug, item, index === 0)).join('\n');
+  return '<section class="gs-section" aria-labelledby="saka-created-products-title"><div class="gs-container"><h2 id="saka-created-products-title">Produk Terbaru</h2><div class="gs-grid-3">' + cards + '</div></div></section>';
 }
-function insertProductsInCatalog(html, products) {
+function insertProductsInCatalog(html, products, grid = 'gs-paket-grid', latest = products[0]?.[0]) {
   if (!products.length) return html;
-
-  const opening = /<div\b[^>]*\sid=(["'])gs-paket-grid\1[^>]*>/i;
-  if (!opening.test(html)) throw new Error('Grid katalog gs-paket-grid tidak ditemukan di paket.html.');
-
-  const cards = products.slice().reverse().map(([slug, item], index) => {
-    const url = '/produk/' + slug;
-    const title = escapeHtml(item.name);
-    const label = index === 0 ? '<span class="gs-blog-card__badge-new">Produk Terbaru</span>' : '';
-    const cover = item.image ? `<a href="${url}">${image(item, item.name)}</a>` : '';
-    const inquiry = encodeURIComponent('Halo, saya tertarik konsultasi ' + item.name + '.');
-
-    return `<article class="gs-card" data-category="saka">
-      <div class="gs-card__image">${cover}${label}</div>
-      <div class="gs-card__body">
-        <h3 class="gs-card__title"><a href="${url}">${title}</a></h3>
-        <p class="gs-card__desc">${escapeHtml(item.description || '')}</p>
-        <p class="gs-card__price-note"><strong>${escapeHtml(productPrice(item))}</strong></p>
-        <div class="gs-card__actions">
-          <a class="gs-card__btn-detail" href="${url}">Lihat Detail</a>
-          <a class="gs-button gs-button--whatsapp gs-button--sm" href="https://wa.me/6282131087971?text=${inquiry}" target="_blank" rel="noopener noreferrer">Minta Penawaran</a>
-        </div>
-      </div>
-    </article>`;
-  }).join('\n');
-
+  const opening = new RegExp('<div\\b[^>]*\\sid=(["\'])' + grid + '\\1[^>]*>', 'i');
+  if (!opening.test(html)) throw new Error('Grid katalog tidak ditemukan: ' + grid);
+  const cards = products.map(([slug, item]) => productCard(slug, item, slug === latest)).join('\n');
   return html.replace(opening, tag => tag + '\n' + cards);
 }
 function articleSection(articles) {

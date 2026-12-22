@@ -1,13 +1,16 @@
 {
-    "version": 1,
-    "products": {
-        "tumbler": {
-            "name": "tumbler",
-            "description": "gelas tumbler dengan desain yang elegan",
-            "public_price": 80000,
-            "public_price_max": 120000,
-            "image": "/assets/images/saka/4818876eb46a8407d4e79dd70ed9c5ea8d5638e8438a4383752edbb07a3e2049-wl4efx7aewea.png"
-        }
-    },
-    "articles": {}
+  "version": 1,
+  "products": {
+    "tumbler": {
+      "name": "tumbler",
+      "description": "gelas tumbler dengan desain yang elegan",
+      "public_price": 80000,
+      "public_price_max": 120000,
+      "image": "/assets/images/saka/4818876eb46a8407d4e79dd70ed9c5ea8d5638e8438a4383752edbb07a3e2049-wl4efx7aewea.png",
+      "details": {
+        "category": "Souvenir Modern"
+      }
+    }
+  },
+  "articles": {}
 }
