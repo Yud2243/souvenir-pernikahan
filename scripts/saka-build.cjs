@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { containsSlug, removeProductFromHtml, removeProductFromSitemap } = require('./saka-product-filter.cjs');
 const { editProductHtml } = require('./saka-product-editor.cjs');
-const { validateItem, productPage, articlePage, productSection, articleSection, injectBeforeClosing } = require('./saka-created-content.cjs');
+const { validateItem, productPage, articlePage, productSection, insertProductsInCatalog, articleSection, injectBeforeClosing } = require('./saka-created-content.cjs');
 const { editArticleHtml } = require('./saka-article-editor.cjs');
 const { removeArticleFromHtml } = require('./saka-article-filter.cjs');
 
@@ -118,7 +118,9 @@ function addSections(file, sections) {
   fs.writeFileSync(target, injectBeforeClosing(html, '</main>', sections, file));
 }
 addSections('index.html', productSection(products) + articleSection(articles));
-addSections('paket.html', productSection(products));
+const catalogPath = path.join(output, 'paket.html');
+const catalog = fs.readFileSync(catalogPath, 'utf8');
+fs.writeFileSync(catalogPath, insertProductsInCatalog(catalog, products));
 addSections('blog.html', articleSection(articles));
 const sitemapPath = path.join(output, 'sitemap.xml');
 const additions = products.map(([slug]) => `<url><loc>https://souvenirpernikahan.web.id/produk/${slug}</loc></url>`)

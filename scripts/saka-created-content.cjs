@@ -82,6 +82,26 @@ function productSection(products) {
   if (!products.length) return '';
   return `<section class="gs-section" aria-labelledby="saka-created-products-title"><div class="gs-container"><h2 id="saka-created-products-title">Produk Terbaru</h2><div class="gs-grid-3">${products.map(([slug, item]) => `<article class="gs-card gs-card--product"><a href="/produk/${slug}">${image(item, item.name)}</a><div class="gs-card__body"><h3 class="gs-card__title"><a href="/produk/${slug}">${escapeHtml(item.name)}</a></h3><p class="gs-card__desc">${escapeHtml(item.description || '')}</p><p class="gs-card__price-note">${escapeHtml(productPrice(item))}</p><a href="/produk/${slug}">Lihat produk</a></div></article>`).join('')}</div></div></section>`;
 }
+function insertProductsInCatalog(html, products) {
+  if (!products.length) return html;
+
+  const opening = /<div\b[^>]*\sid=(["'])gs-paket-grid\1[^>]*>/i;
+  if (!opening.test(html)) throw new Error('Grid katalog gs-paket-grid tidak ditemukan di paket.html.');
+
+  const cards = products.slice().reverse().map(([slug, item]) => {
+    const url = '/produk/' + slug;
+    const title = escapeHtml(item.name);
+    const cover = item.image ? '<div class="gs-card__image"><a href="' + url + '">' + image(item, item.name) + '</a></div>' : '';
+    return '<article class="gs-card" data-category="saka">'
+      + cover
+      + '<div class="gs-card__body"><h3 class="gs-card__title"><a href="' + url + '">' + title + '</a></h3>'
+      + '<p class="gs-card__desc">' + escapeHtml(item.description || '') + '</p>'
+      + '<p class="gs-card__price-note"><strong>' + escapeHtml(productPrice(item)) + '</strong></p>'
+      + '<div class="gs-card__actions"><a class="gs-card__btn-detail" href="' + url + '">Lihat Detail</a></div></div></article>';
+  }).join('\n');
+
+  return html.replace(opening, tag => tag + '\n' + cards);
+}
 function articleSection(articles) {
   if (!articles.length) return '';
   return `<section class="gs-section" aria-labelledby="saka-created-articles-title"><div class="gs-container"><h2 id="saka-created-articles-title">Artikel Terbaru</h2><div class="gs-grid-3">${articles.map(([slug, item]) => `<article class="gs-blog-card"><a href="/blog/${slug}">${image(item, item.title)}</a><div class="gs-blog-card__body"><h3 class="gs-blog-card__title"><a href="/blog/${slug}">${escapeHtml(item.title)}</a></h3><p class="gs-blog-card__excerpt">${escapeHtml(item.excerpt || '')}</p><a href="/blog/${slug}">Baca artikel</a></div></article>`).join('')}</div></div></section>`;
@@ -92,4 +112,4 @@ function injectBeforeClosing(html, marker, content, file) {
   return html.replace(marker, content + '\n' + marker);
 }
 
-module.exports = { validateItem, productPage, articlePage, productSection, articleSection, injectBeforeClosing };
+module.exports = { validateItem, productPage, articlePage, productSection, insertProductsInCatalog, articleSection, injectBeforeClosing };
