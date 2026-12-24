@@ -427,20 +427,20 @@ body:has(.gs-hero-fullscreen) .gs-navbar:not(.is-scrolled) .gs-navbar__hamburger
 
 /* 9. Kinetic Running Marquee Editorial Ticker */
 .gs-editorial-ticker {
-  background: #f4e7dc;
-  border: 1px solid #e6cbbb;
-  color: #762b16;
-  margin-top: 0.875rem;
-  padding-block: 0.55rem;
-  border-radius: 0.5rem;
+  background: #361208;
+  border-top: 1px solid rgba(223, 182, 161, 0.25);
+  border-bottom: 1px solid rgba(223, 182, 161, 0.25);
+  color: #ffffff;
+  padding: 13px 0;
   overflow: hidden;
   position: relative;
   width: 100%;
-  font-size: 0.76rem;
+  max-width: 100vw;
+  font-size: 0.82rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  box-shadow: none;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.35);
 }
 
 .gs-marquee-track-wrap {
@@ -474,19 +474,19 @@ body:has(.gs-hero-fullscreen) .gs-navbar:not(.is-scrolled) .gs-navbar__hamburger
 .gs-ticker-item {
   display: inline-flex;
   align-items: center;
-  gap: 0.75rem;
-  padding-inline: 1.25rem;
-  color: #762b16;
+  gap: 12px;
+  padding: 0 24px;
+  color: #f5eae3;
   transition: color 0.2s ease;
   user-select: none;
 }
 
 .gs-ticker-item:hover {
-  color: #963b21;
+  color: #dfb6a1;
 }
 
 .gs-ticker-star {
-  color: #963b21;
+  color: #dfb6a1;
   font-size: 0.85rem;
   text-shadow: 0 0 8px rgba(223, 182, 161, 0.7);
 }
