@@ -7,7 +7,7 @@
   
   <url>
     <loc>https://souvenirpernikahan.web.id/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -73,14 +73,14 @@
   
   <url>
     <loc>https://souvenirpernikahan.web.id/blog</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   
   <url>
     <loc>https://souvenirpernikahan.web.id/penulis</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -848,6 +848,18 @@
   <url>
     <loc>https://souvenirpernikahan.web.id/blog/kualitas-plakat-akrilik-souvenir-pernikahan</loc>
     <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://souvenirpernikahan.web.id/blog/set-teh-herbal-tabung-kaca-souvenir-pernikahan-custom</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://souvenirpernikahan.web.id/blog/personalisasi-plakat-akrilik-souvenir-pernikahan</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
