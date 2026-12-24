@@ -138,74 +138,33 @@
   margin: 0.35rem 0.5rem;
 }
 
-/* Header fixed over fullscreen hero on Homepage */
-header.gs-header-fixed,
-body:has(.gs-hero-fullscreen) > header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
+/* Keep the homepage navigation in its own row above the hero. */
+.gs-home-header {
+  position: relative;
   z-index: 1000;
-  pointer-events: none;
+  background: var(--gs-cream, #faf5ee);
 }
 
-header.gs-header-fixed .gs-navbar,
-body:has(.gs-hero-fullscreen) > header .gs-navbar {
-  pointer-events: auto;
-}
-
-/* Transparent navbar text over dark hero when not scrolled */
-body:has(.gs-hero-fullscreen) .gs-navbar:not(.is-scrolled) .gs-navbar__link,
-body:has(.gs-hero-fullscreen) .gs-navbar:not(.is-scrolled) .gs-dropdown__toggle,
-body:has(.gs-hero-fullscreen) .gs-navbar:not(.is-scrolled) .gs-navbar__brand-text {
-  color: #ffffff !important;
+.gs-home-header .gs-navbar.is-scrolled .gs-navbar__inner {
   background: transparent !important;
-  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
+  border-color: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 
-body:has(.gs-hero-fullscreen) .gs-navbar:not(.is-scrolled) .gs-navbar__link.active,
-body:has(.gs-hero-fullscreen) .gs-navbar:not(.is-scrolled) .gs-dropdown__toggle.active,
-body:has(.gs-hero-fullscreen) .gs-navbar:not(.is-scrolled) .gs-navbar__link[aria-current="page"],
-body:has(.gs-hero-fullscreen) .gs-navbar:not(.is-scrolled) .gs-navbar__link:hover,
-body:has(.gs-hero-fullscreen) .gs-navbar:not(.is-scrolled) .gs-dropdown__toggle:hover,
-body:has(.gs-hero-fullscreen) .gs-navbar:not(.is-scrolled) .gs-dropdown__toggle[aria-expanded="true"] {
-  color: #ffffff !important;
-  background: transparent !important;
-  font-weight: 700 !important;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  text-decoration-thickness: 2px;
-  text-decoration-color: rgba(255, 255, 255, 0.7);
-}
-
-body:has(.gs-hero-fullscreen) .gs-navbar:not(.is-scrolled) .gs-dropdown__toggle svg {
-  stroke: #ffffff !important;
-}
-
-body:has(.gs-hero-fullscreen) .gs-navbar:not(.is-scrolled) .gs-dropdown__toggle.active svg,
-body:has(.gs-hero-fullscreen) .gs-navbar:not(.is-scrolled) .gs-dropdown__toggle:hover svg,
-body:has(.gs-hero-fullscreen) .gs-navbar:not(.is-scrolled) .gs-dropdown__toggle[aria-expanded="true"] svg {
-  stroke: #ffffff !important;
-}
-
-body:has(.gs-hero-fullscreen) .gs-navbar:not(.is-scrolled) .gs-navbar__hamburger-line {
-  background-color: #ffffff;
-}
-
-/* 3. Fullscreen Hero Section (Posisi Disesuaikan Sesuai Garis Hijau) */
+/* Homepage hero */
 .gs-hero-fullscreen {
   position: relative;
   /* Cap the hero on tall CSS viewports, including when the browser zooms out. */
-  min-height: min(100vh, 46rem);
-  min-height: min(100svh, 46rem);
+  min-height: min(78vh, 42rem);
+  min-height: min(78svh, 42rem);
   display: flex;
   align-items: center;
   background-color: #1a0c07;
   overflow: hidden;
   color: #ffffff;
-  padding-top: clamp(118px, 14vh, 148px);
-  padding-bottom: clamp(35px, 5vh, 65px);
+  padding-block: clamp(2rem, 6vh, 4rem);
 }
 
 .gs-hero-fullscreen__bg-wrap {
@@ -431,7 +390,9 @@ body:has(.gs-hero-fullscreen) .gs-navbar:not(.is-scrolled) .gs-navbar__hamburger
   border-top: 1px solid rgba(223, 182, 161, 0.25);
   border-bottom: 1px solid rgba(223, 182, 161, 0.25);
   color: #ffffff;
-  padding: 13px 0;
+  margin-top: 1rem;
+  padding: 0.65rem 0;
+  border-radius: 0.625rem;
   overflow: hidden;
   position: relative;
   width: 100%;
@@ -585,13 +546,6 @@ body:has(.gs-hero-fullscreen) .gs-navbar:not(.is-scrolled) .gs-navbar__hamburger
 
 /* 11. Mobile Responsiveness */
 @media (max-width: 991px) {
-  .gs-hero-fullscreen {
-    min-height: min(100vh, 42rem);
-    min-height: min(100svh, 42rem);
-    padding-top: clamp(105px, 13.5vh, 125px);
-    padding-bottom: clamp(35px, 5vh, 50px);
-  }
-
   .gs-hero-fullscreen__content {
     max-width: 100%;
     margin-left: 0;
