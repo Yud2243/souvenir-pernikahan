@@ -86,11 +86,6 @@ function articlePage(slug, item) {
       ${related}
     </article>`, item.meta_title);
 }
-function productSection(products) {
-  if (!products.length) return '';
-  const cards = products.map(([slug, item], index) => productCard(slug, item, index === 0)).join('\n');
-  return '<section class="gs-section" aria-labelledby="saka-created-products-title"><div class="gs-container"><h2 id="saka-created-products-title">Produk Terbaru</h2><div class="gs-grid-3">' + cards + '</div></div></section>';
-}
 function insertProductsInCatalog(html, products, grid = 'gs-paket-grid', latest = products[0]?.[0]) {
   if (!products.length) return html;
   const opening = new RegExp('<div\\b[^>]*\\sid=(["\'])' + grid + '\\1[^>]*>', 'i');
@@ -108,4 +103,4 @@ function injectBeforeClosing(html, marker, content, file) {
   return html.replace(marker, content + '\n' + marker);
 }
 
-module.exports = { validateItem, productPage, articlePage, productSection, insertProductsInCatalog, articleSection, injectBeforeClosing };
+module.exports = { validateItem, productPage, articlePage, insertProductsInCatalog, articleSection, injectBeforeClosing };

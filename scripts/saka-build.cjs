@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { containsSlug, removeProductFromHtml, removeProductFromSitemap } = require('./saka-product-filter.cjs');
 const { editProductHtml } = require('./saka-product-editor.cjs');
-const { validateItem, productPage, articlePage, productSection, insertProductsInCatalog, articleSection, injectBeforeClosing } = require('./saka-created-content.cjs');
+const { validateItem, productPage, articlePage, insertProductsInCatalog, articleSection, injectBeforeClosing } = require('./saka-created-content.cjs');
 const { categories, categoryOf } = require('./saka-catalog-product.cjs');
 const { editArticleHtml } = require('./saka-article-editor.cjs');
 const { removeArticleFromHtml } = require('./saka-article-filter.cjs');
@@ -124,7 +124,7 @@ function addSections(file, sections) {
   const html = fs.readFileSync(target, 'utf8');
   fs.writeFileSync(target, injectBeforeClosing(html, '</main>', sections, file));
 }
-addSections('index.html', productSection(products) + articleSection(articles));
+addSections('index.html', articleSection(articles));
 const catalogPath = path.join(output, 'paket.html');
 const catalog = fs.readFileSync(catalogPath, 'utf8');
 fs.writeFileSync(catalogPath, insertProductsInCatalog(catalog, products));
