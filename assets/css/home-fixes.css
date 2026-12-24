@@ -196,10 +196,11 @@ body:has(.gs-hero-fullscreen) .gs-navbar:not(.is-scrolled) .gs-navbar__hamburger
 /* 3. Fullscreen Hero Section (Posisi Disesuaikan Sesuai Garis Hijau) */
 .gs-hero-fullscreen {
   position: relative;
-  min-height: 100vh;
-  min-height: 100dvh;
+  /* Cap the hero on tall CSS viewports, including when the browser zooms out. */
+  min-height: min(100vh, 46rem);
+  min-height: min(100svh, 46rem);
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   background-color: #1a0c07;
   overflow: hidden;
   color: #ffffff;
@@ -585,8 +586,8 @@ body:has(.gs-hero-fullscreen) .gs-navbar:not(.is-scrolled) .gs-navbar__hamburger
 /* 11. Mobile Responsiveness */
 @media (max-width: 991px) {
   .gs-hero-fullscreen {
-    min-height: 100vh;
-    min-height: 100dvh;
+    min-height: min(100vh, 42rem);
+    min-height: min(100svh, 42rem);
     padding-top: clamp(105px, 13.5vh, 125px);
     padding-bottom: clamp(35px, 5vh, 50px);
   }
