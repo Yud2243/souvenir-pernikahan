@@ -44,7 +44,7 @@ function productCard(slug, item, latest) {
     + '<div class="gs-card__body">' + badge + '<h3 class="gs-card__title"><a style="color:inherit;text-decoration:none" href="' + url + '">' + title + '</a></h3>'
     + excerpt + (note ? '<p class="gs-card__price-note">' + note + '</p>' : '')
     + '<div class="gs-card__actions"><a class="gs-card__btn-detail" href="' + url + '" aria-label="Lihat detail ' + title + '">' + eye + ' Lihat Detail</a>'
-    + '<a class="gs-button gs-button--whatsapp gs-button--sm" href="' + whatsapp(item) + '" target="_blank" rel="noopener noreferrer">Minta Penawaran</a></div></div></article>';
+    + (slug.startsWith('uji-saka-') ? '' : '<a class="gs-button gs-button--whatsapp gs-button--sm" href="' + whatsapp(item) + '" target="_blank" rel="noopener noreferrer">Minta Penawaran</a>') + '</div></div></article>';
 }
 
 function productPage(slug, item, reference) {
@@ -100,15 +100,18 @@ function productPage(slug, item, reference) {
     + '<div class="pdp-content-col"><div class="detail-content-clean"><h1 class="product-main-title">' + title + '</h1>'
     + (specifications.length ? '<ul class="detail-specs-list">' + specifications.join('') + '</ul>' : '')
     + (paragraphs ? '<div class="detail-simple-desc">' + paragraphs + '</div>' : '')
-    + '<div class="detail-cta-action"><a class="btn-wa-detail" href="' + whatsapp(item) + '" target="_blank" rel="noopener noreferrer">' + bubble + ' Pesan via WhatsApp</a></div></div></div></div></div></section></main>';
+    + (slug.startsWith('uji-saka-') ? '' : '<div class="detail-cta-action"><a class="btn-wa-detail" href="' + whatsapp(item) + '" target="_blank" rel="noopener noreferrer">' + bubble + ' Pesan via WhatsApp</a></div>') + '</div></div></div></div></section></main>';
 
   const mainPattern = /<main\b[^>]*>[\s\S]*?<\/main>/i;
   if (!mainPattern.test(reference)) throw new Error('Struktur halaman detail acuan berubah.');
+  if (slug.startsWith('uji-saka-')) {
+    reference = reference.replace(/<meta\b[^>]*name="robots"[^>]*>/gi, '').replace('</head>', '<meta name="robots" content="noindex,follow"></head>');
+  }
   return reference
     .replace(/<meta\b[^>]*(?:name="(?:description|keywords|twitter:[^"]+)"|property="og:(?:type|url|title|description|image[^"]*)")[^>]*>\s*/gi, '')
     .replace(/<link\b[^>]*(?:rel="(?:canonical|alternate)"|as="image")[^>]*>\s*/gi, '')
     .replace(/<script\b[^>]*type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>\s*/gi, '')
-    .replace(/<title>[\s\S]*?<\/title>/i, () => head)
+    .replace(/<title>[\s\S]*?<\/title>/i, () => slug.startsWith('uji-saka-') ? head.split('<script type="application/ld+json">')[0] : head)
     .replace(mainPattern, () => main);
 }
 

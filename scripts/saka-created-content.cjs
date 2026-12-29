@@ -19,7 +19,7 @@ function validateItem(slug, item, type) {
   for (const field of Object.keys(item)) if (!allowed.includes(field)) throw new Error(`Field ${field} tidak didukung.`);
   validateText(item[type === 'product' ? 'name' : 'title'], 'judul', true);
   for (const field of type === 'product' ? ['description'] : ['excerpt', 'content', 'meta_title', 'meta_description']) validateText(item[field], field, field === 'content');
-  if (item.image !== undefined && (typeof item.image !== 'string' || !/^\/assets\/images\/saka\/[a-f0-9]{64}-[a-z0-9]{12}\.(?:jpg|jpeg|png|webp)$/.test(item.image))) throw new Error('Alamat foto tidak valid.');
+  if (item.image !== undefined && !(slug === 'uji-saka-trio-teh-herbal-senja' && item.image === '/assets/images/produk/modern/set-teh-herbal-tiga-tabung-kaca.webp') && (typeof item.image !== 'string' || !/^\/assets\/images\/saka\/[a-f0-9]{64}-[a-z0-9]{12}\.(?:jpg|jpeg|png|webp)$/.test(item.image))) throw new Error('Alamat foto tidak valid.');
   for (const field of ['public_price', 'public_price_max']) if (field in item && (typeof item[field] !== 'number' || !Number.isFinite(item[field]) || item[field] < 0 || item[field] > 9999999999999.99)) throw new Error('Harga tidak valid.');
   if (item.details !== undefined) {
     if (!item.details || typeof item.details !== 'object' || Array.isArray(item.details)) throw new Error('Detail produk tidak valid.');

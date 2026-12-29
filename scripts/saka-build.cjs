@@ -137,7 +137,7 @@ for (const [category, { path: listing, grid }] of Object.entries(categories)) {
 }
 addSections('blog.html', articleSection(articles));
 const sitemapPath = path.join(output, 'sitemap.xml');
-const additions = products.map(([slug]) => `<url><loc>https://souvenirpernikahan.web.id/produk/${slug}</loc></url>`)
+const additions = products.filter(([slug]) => !slug.startsWith("uji-saka-")).map(([slug]) => `<url><loc>https://souvenirpernikahan.web.id/produk/${slug}</loc></url>`)
   .concat(articles.map(([slug]) => `<url><loc>https://souvenirpernikahan.web.id/blog/${slug}</loc></url>`)).join('\n');
 if (additions) fs.writeFileSync(sitemapPath, injectBeforeClosing(fs.readFileSync(sitemapPath, 'utf8'), '</urlset>', additions, 'sitemap.xml'));
 console.log(`Website dibuat dengan ${manifest.slugs.length} produk disembunyikan.`);
