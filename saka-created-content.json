@@ -1,6 +1,15 @@
 {
   "version": 1,
   "products": {
+    "uji-saka-trio-teh-herbal-senja": {
+      "name": "[Uji SAKA] Trio Teh Herbal Senja",
+      "description": "Produk uji coba. Harga simulasi. Tidak dijual.\n\nTiga racikan teh herbal dalam tabung kaca, ditata dalam kotak berpita. Hadiah kecil untuk dinikmati berdua seusai pesta.",
+      "details": {
+        "category": "Modern"
+      },
+      "public_price": 48000,
+      "image": "/assets/images/produk/modern/set-teh-herbal-tiga-tabung-kaca.webp"
+    },
     "tumbler": {
       "name": "Souvenir Pernikahan Tumbler Mug Hitam Bergagang",
       "description": "Tumbler mug hitam ini memiliki gagang di sisi gelas, tutup bening, dan aksen perak pada bagian bibir. Bentuknya menyerupai mug kopi dan dapat dipilih sebagai souvenir pernikahan untuk menemani rutinitas minum tamu setelah acara.\n\nSampaikan jumlah kebutuhan dan tema acara melalui WhatsApp agar tim SEKATA dapat memberikan detail produk dan penawaran yang sesuai dengan pesanan Anda.",
