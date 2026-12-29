@@ -1,30 +1,37 @@
 {
-  "version": 1,
-  "products": {
-    "uji-saka-trio-teh-herbal-senja": {
-      "name": "[Uji SAKA] Trio Teh Herbal Senja",
-      "description": "Produk uji coba. Harga simulasi. Tidak dijual.\n\nTiga racikan teh herbal dalam tabung kaca, ditata dalam kotak berpita. Hadiah kecil untuk dinikmati berdua seusai pesta.",
-      "details": {
-        "category": "Modern"
-      },
-      "public_price": 48000,
-      "image": "/assets/images/produk/modern/set-teh-herbal-tiga-tabung-kaca.webp"
+    "version": 1,
+    "products": {
+        "uji-saka-trio-teh-herbal-senja": {
+            "name": "[Uji SAKA] Trio Teh Herbal Senja",
+            "description": "Produk uji coba. Harga simulasi. Tidak dijual.\n\nTiga racikan teh herbal dalam tabung kaca, ditata dalam kotak berpita. Hadiah kecil untuk dinikmati berdua seusai pesta.",
+            "details": {
+                "category": "Modern"
+            },
+            "public_price": 48000,
+            "image": "/assets/images/produk/modern/set-teh-herbal-tiga-tabung-kaca.webp"
+        },
+        "tumbler": {
+            "name": "Souvenir Pernikahan Tumbler Mug Hitam Bergagang",
+            "description": "Tumbler mug hitam ini memiliki gagang di sisi gelas, tutup bening, dan aksen perak pada bagian bibir. Bentuknya menyerupai mug kopi dan dapat dipilih sebagai souvenir pernikahan untuk menemani rutinitas minum tamu setelah acara.\n\nSampaikan jumlah kebutuhan dan tema acara melalui WhatsApp agar tim SEKATA dapat memberikan detail produk dan penawaran yang sesuai dengan pesanan Anda.",
+            "public_price": 80000,
+            "public_price_max": 120000,
+            "image": "/assets/images/saka/4818876eb46a8407d4e79dd70ed9c5ea8d5638e8438a4383752edbb07a3e2049-wl4efx7aewea.png",
+            "details": {
+                "category": "Souvenir Modern",
+                "badge": "Tumbler Mug Pernikahan",
+                "summary": "Tumbler mug hitam dengan gagang samping, tutup bening, dan aksen perak pada bibir gelas. Pilihan souvenir pernikahan untuk tamu yang menyukai bentuk mug kopi.",
+                "design": "Mug silinder dengan gagang samping dan tutup bening",
+                "color": "Hitam dengan aksen perak",
+                "image_alt": "Tumbler mug hitam bergagang dengan tutup bening dan aksen perak"
+            }
+        },
+        "uji-saka-291226-pouch-kanvas-pernikahan": {
+            "name": "Uji SAKA 291226 - Pouch Kanvas Pernikahan",
+            "description": "Entri pengujian katalog SAKA. Produk ini tidak tersedia untuk pemesanan.",
+            "details": {
+                "category": "Souvenir Modern"
+            }
+        }
     },
-    "tumbler": {
-      "name": "Souvenir Pernikahan Tumbler Mug Hitam Bergagang",
-      "description": "Tumbler mug hitam ini memiliki gagang di sisi gelas, tutup bening, dan aksen perak pada bagian bibir. Bentuknya menyerupai mug kopi dan dapat dipilih sebagai souvenir pernikahan untuk menemani rutinitas minum tamu setelah acara.\n\nSampaikan jumlah kebutuhan dan tema acara melalui WhatsApp agar tim SEKATA dapat memberikan detail produk dan penawaran yang sesuai dengan pesanan Anda.",
-      "public_price": 80000,
-      "public_price_max": 120000,
-      "image": "/assets/images/saka/4818876eb46a8407d4e79dd70ed9c5ea8d5638e8438a4383752edbb07a3e2049-wl4efx7aewea.png",
-      "details": {
-        "category": "Souvenir Modern",
-        "badge": "Tumbler Mug Pernikahan",
-        "summary": "Tumbler mug hitam dengan gagang samping, tutup bening, dan aksen perak pada bibir gelas. Pilihan souvenir pernikahan untuk tamu yang menyukai bentuk mug kopi.",
-        "design": "Mug silinder dengan gagang samping dan tutup bening",
-        "color": "Hitam dengan aksen perak",
-        "image_alt": "Tumbler mug hitam bergagang dengan tutup bening dan aksen perak"
-      }
-    }
-  },
-  "articles": {}
+    "articles": {}
 }
