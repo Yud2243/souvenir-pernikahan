@@ -31,6 +31,15 @@
             "details": {
                 "category": "Souvenir Modern"
             }
+        },
+        "uji-saka-api-souvenir-pernikahan-20261229-e2e": {
+            "name": "[Uji SAKA API] Souvenir Pernikahan 20261229-e2e",
+            "description": "Produk contoh untuk pengujian integrasi dashboard SAKA. Data dan harga ini untuk pengujian, bukan penawaran penjualan.",
+            "details": {
+                "category": "Souvenir Modern"
+            },
+            "public_price": 99000,
+            "image": "/assets/images/saka/2cc779cc549a7c785fa60071ea5bdf255b25bc3901e56996d52025151c698c82-i6ziisf9qne6.webp"
         }
     },
     "articles": {}
